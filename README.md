@@ -10,6 +10,7 @@ Naponta letölti a NÉBIH **termékvisszahívásait** és **jogsértéseit**, ki
 - `common.py` – közös letöltő/HTML-tisztító függvények
 - `places.py` – többforrású helyazonosítás (OSM, Google Térkép és webes keresés az Apify-on át)
 - `site_template.html` – az oldal sablonja („biztosfalat.hu”: fogyasztóbarát felület)
+- `impresszum_template.html` – az impresszum oldal sablonja (kimenet: `docs/impresszum.html`)
 - `szotar_template.html` – a „Veszélyek szótára” külön oldal sablonja (kimenet: `docs/szotar.html`)
 - `data/` – mentett állapot (ebből tudja, mi új), `geocache.json` a címfeloldás gyorsítótára
 - `.github/workflows/daily.yml` – napi GitHub Actions futtatás, az eredményt visszacommitolja

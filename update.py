@@ -33,6 +33,11 @@ def build_glossary(tpl):
     t = t.replace("__STYLE__", style).replace("__SPRITE__", sprite).replace("__DATA__", blob)
     (OUT.parent / "szotar.html").write_text(t, encoding="utf-8")
 
+    # Impresszum: ugyanaz a stílus és ikonkészlet, csak a generálás időpontja kell bele
+    t = (HERE / "impresszum_template.html").read_text(encoding="utf-8")
+    t = t.replace("__STYLE__", style).replace("__SPRITE__", sprite).replace("__DATA__", json.dumps({"generated": now_iso()}))
+    (OUT.parent / "impresszum.html").write_text(t, encoding="utf-8")
+
 
 def build():
     tpl = (HERE / "site_template.html").read_text(encoding="utf-8")
@@ -56,6 +61,7 @@ def build():
     OUT.write_text(page, encoding="utf-8")
     build_glossary(tpl)
     (OUT.parent / ".nojekyll").write_text("", encoding="utf-8")
+    (OUT.parent / "CNAME").write_text("biztosfalat.hu\n", encoding="utf-8")   # GitHub Pages egyéni domain
     return OUT
 
 
