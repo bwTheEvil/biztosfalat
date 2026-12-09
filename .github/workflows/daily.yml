@@ -1,9 +1,13 @@
 name: Napi frissítés
 
+# Cél: magyar idő szerint 6:20, 12:20, 16:20 és 19:20 körül fusson.
+# A GitHub időzítése UTC-ben megy, és nem ismeri a téli/nyári időszámítást, ezért
+# minden célórához két UTC-időpont van felsorolva (CET és CEST szerint), az „Időkapu”
+# lépés pedig csak azt hagyja futni, amelyik tényleg a kívánt magyar órára esik.
 on:
   schedule:
-    - cron: "20 4 * * *"      # naponta 04:20 UTC (magyar idő szerint 05:20 / 06:20)
-  workflow_dispatch:           # kézi indítás az Actions fülről
+    - cron: "20 4,5,10,11,14,15,17,18 * * *"
+  workflow_dispatch:           # kézi indítás az Actions fülről (az időkaput megkerüli)
 
 permissions:
   contents: write
@@ -17,18 +21,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Időkapu (magyar idő szerint 6, 12, 16 vagy 19 óra)
+        id: gate
+        run: |
+          H=$(TZ=Europe/Budapest date +%H)
+          echo "Magyar idő szerinti óra: $H"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            case "$H" in
+              06|12|16|19) echo "run=true" >> "$GITHUB_OUTPUT" ;;
+              *) echo "run=false" >> "$GITHUB_OUTPUT"; echo "Nem frissítési időpont, kihagyva." ;;
+            esac
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - name: Adatok lekérése és oldal építése
+        if: steps.gate.outputs.run == 'true'
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}   # opcionális: nélküle az Apify-s források kimaradnak
         run: python update.py
 
       - name: Változások mentése (az oldal a docs/ mappából szolgálódik ki)
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "nebih-figyelo-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -36,6 +58,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nincs mentendő változás."
           else
-            git commit -m "Napi frissítés $(date -u +%F)"
+            git commit -m "Frissítés $(TZ=Europe/Budapest date '+%F %H:%M')"
             git push
           fi
