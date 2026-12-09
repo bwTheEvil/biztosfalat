@@ -1,0 +1,41 @@
+name: Napi frissítés
+
+on:
+  schedule:
+    - cron: "20 4 * * *"      # naponta 04:20 UTC (magyar idő szerint 05:20 / 06:20)
+  workflow_dispatch:           # kézi indítás az Actions fülről
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Adatok lekérése és oldal építése
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}   # opcionális: nélküle az Apify-s források kimaradnak
+        run: python update.py
+
+      - name: Változások mentése (az oldal a docs/ mappából szolgálódik ki)
+        run: |
+          git config user.name "nebih-figyelo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data docs
+          if git diff --cached --quiet; then
+            echo "Nincs mentendő változás."
+          else
+            git commit -m "Napi frissítés $(date -u +%F)"
+            git push
+          fi

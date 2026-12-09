@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veszélyek szótára – biztosfalat.hu</title>
+<meta name="description" content="Kórokozók, szennyezők és más élelmiszerbiztonsági veszélyek közérthető leírása a NÉBIH Veszélyzóna ismeretanyaga alapján.">
+<style>
+__STYLE__
+.pghead{padding:28px 0 6px}.pghead h1{margin:0 0 6px;font-size:30px}.pghead p{margin:0;color:var(--mute);max-width:70ch}
+.szl{margin-top:6px}.szq{margin-top:16px}
+.back{display:inline-block;margin-top:14px;font-size:14px}
+</style></head><body>
+__SPRITE__
+<div class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mk"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg></span><span><b>biztosfalat.hu</b><small>hatósági élelmiszerbiztonsági adatok, naponta frissítve</small></span></a>
+  <nav class="tnav"><a href="index.html">Vissza a közlésekhez</a></nav>
+</div></div>
+<div class="wrap">
+  <div class="pghead">
+    <h1>Veszélyek szótára</h1>
+    <p>A NÉBIH Veszélyzóna ismeretanyaga: mit jelent egy-egy kórokozó, szennyező vagy más veszély, és hogyan kerülhet az élelmiszerbe. Ez általános ismeret, nem egy konkrét termékre vonatkozó közlés.</p>
+    <input type="search" id="szq" class="szq" placeholder="Keresés a szótárban (például szalmonella, aflatoxin)" aria-label="Keresés a szótárban">
+  </div>
+  <p class="count" id="szc"></p>
+  <div class="szl" id="szl"></div>
+</div>
+<footer><div class="wrap">
+  A szócikkek forrása a <a href="https://portal.nebih.gov.hu/veszelyzona" target="_blank" rel="noopener">NÉBIH Veszélyzóna</a>; ez az oldal nem a NÉBIH oldala. A leírások tájékoztató jellegűek, a hivatalos szöveg az irányadó.
+  Utolsó adatfrissítés: <span id="last"></span>.
+</div></footer>
+<script>
+const DATA=__DATA__;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const HD=(()=>{const m=new Map();(DATA.hazdb||[]).forEach(h=>{const k=h.t.slice(0,160),e=m.get(k)||{names:[],cat:h.c,t:h.t,u:h.u};e.names.push(h.n);m.set(k,e)});return [...m.values()]})();
+HD.forEach(e=>{e.names=e.names.filter((n,i,a)=>a.indexOf(n)===i)});
+const hashName=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return""}};
+function paint(){
+  const q=norm($("#szq").value).trim(),
+    rows=HD.filter(e=>!q||norm(e.names.join(" ")+" "+e.cat).includes(q)||norm(e.t).includes(q)).sort((a,b)=>a.names[0].localeCompare(b.names[0],"hu")),
+    want=hashName();
+  $("#szc").textContent=rows.length+" szócikk"+(q?" a keresésre":"");
+  $("#szl").innerHTML=rows.length?rows.map(e=>`<details${want&&e.names.includes(want)?" open id=\"sel\"":""}><summary>${esc(e.names.join(" / "))}<small>${esc(e.cat)}</small></summary><div class="szb">${e.t.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}<p><a href="${esc(e.u)}" target="_blank" rel="noopener">Forrás: NÉBIH Veszélyzóna</a></p></div></details>`).join(""):'<p class="hint">Nincs találat.</p>';
+}
+$("#szq").addEventListener("input",()=>{history.replaceState(null,"",location.pathname);paint()});
+paint();
+const sel=$("#sel");if(sel)setTimeout(()=>sel.scrollIntoView({block:"start"}),50);
+const g=new Date(DATA.generated);$("#last").textContent=isNaN(g)?"":g.toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric"});
+</script></body></html>

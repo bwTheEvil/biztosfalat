@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>biztosfalat.hu – hatósági visszahívások és élelmiszer-jogsértések</title>
+<meta name="description" content="A NÉBIH nyilvános termékvisszahívásai és élelmiszer-jogsértései kereshetően, térképen és egyszerű magyarázatokkal, naponta frissítve.">
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#14202e;--mute:#586577;--line:#dbe0e8;--navy:#0e2339;--navy2:#173553;--link:#1b5e9b;
+--red:#b3261e;--redbg:#fbecea;--amb:#9a5b00;--ambbg:#fdf1dc;--yel:#766700;--yelbg:#f6f1cf;--grn:#1d6f48;--grnbg:#e3f2e9;--shadow:0 1px 2px rgba(15,30,50,.05),0 4px 16px rgba(15,30,50,.05);
+--serif:Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0c121a;--card:#141c26;--ink:#e7ecf2;--mute:#97a3b3;--line:#263140;--navy:#08121e;--navy2:#0f2338;--link:#7db4ea;
+--red:#ff8f86;--redbg:#341a1b;--amb:#f0b45f;--ambbg:#32250f;--yel:#e0cf6e;--yelbg:#2b270f;--grn:#6fd09b;--grnbg:#13271d;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+:focus-visible{outline:3px solid #4d9de0;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* felső sáv */
+.bar{background:var(--navy);color:#e9eef5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.brand .mk{width:34px;height:34px;border-radius:8px;background:#e9eef5;color:var(--navy);display:grid;place-items:center}
+.brand b{font-family:var(--serif);font-size:20px;letter-spacing:.2px}.brand small{display:block;font-size:11.5px;color:#9db0c6;margin-top:-2px}
+.me{display:flex;align-items:center;gap:10px;border:1px solid #2b4663;background:transparent;color:#e9eef5;border-radius:10px;padding:7px 12px;font-size:13px}
+.me:hover{background:#173553}.me .xp{width:60px;height:5px;border-radius:9px;background:#2b4663;overflow:hidden}.me .xp i{display:block;height:100%;background:#7fc4a0;width:0;transition:width .6s}
+.tnav{margin-left:auto}.tnav a{color:#e9eef5;text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:9px;border:1px solid transparent}.tnav a:hover{border-color:#2b4663;background:#173553}
+@media(max-width:640px){.brand small{display:none}.tnav a{padding:7px 8px;font-size:12.5px}}
+/* hős */
+.hero{background:linear-gradient(180deg,var(--navy) 0,var(--navy2) 100%);color:#e9eef5;padding:34px 0 44px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fb3d6;font-weight:700}
+.hero h1{margin:8px 0 12px;font-size:clamp(28px,4.4vw,42px);line-height:1.12;color:#fff}
+.hero p.lead{margin:0 0 20px;color:#c3d1e0;max-width:34em}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search .in{flex:1 1 260px;position:relative}
+.search .in .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#5b6a7d;width:20px;height:20px}
+.search input{width:100%;padding:15px 16px 15px 44px;border-radius:10px;border:2px solid transparent;font-size:16.5px;background:#fff;color:#14202e}
+.search input:focus{border-color:#7fb3e8;outline:none}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 14px;font-weight:600;font-size:13.5px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--ink)}.btn.ghost{background:transparent}
+.btn.gold{background:#e9eef5;color:#0e2339;border-color:#e9eef5;padding:13px 17px;font-size:14.5px;border-radius:10px}.btn.gold:hover{background:#fff}
+.quick{margin-top:14px;font-size:13px;color:#9db0c6;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.quick button{border:1px solid #2f4b69;background:transparent;color:#d7e3f0;border-radius:999px;padding:3px 12px;font-size:13px}.quick button:hover{background:#1c3a58}
+.legend{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#b3c3d6}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}.sw.s3{background:#e2564d}.sw.s2{background:#e9a23b}.sw.s1{background:#d5c34a}
+/* térkép */
+.mapcard{background:rgba(255,255,255,.04);border:1px solid #2b4663;border-radius:14px;padding:12px 12px 8px}
+.mapcard header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 4px;font-size:12.5px;color:#9db0c6}
+.mapcard header b{color:#e9eef5;font-family:var(--serif);font-size:15px}
+#map{width:100%;height:auto;display:block}
+#map .land{fill:#17314c;stroke:#4a6e93;stroke-width:1.4;stroke-linejoin:round}
+#map .river{fill:none;stroke:#2f6f9f;stroke-width:1.5;opacity:.55;stroke-linecap:round;stroke-linejoin:round}
+#map .lake{fill:none;stroke:#2f6f9f;stroke-width:5;opacity:.6;stroke-linecap:round}
+#map .ref circle{fill:none;stroke:#7f97b3;stroke-width:.8}#map .ref text{fill:#8aa3c0;font-size:9.5px;font-family:system-ui,sans-serif}
+#map circle.d{stroke:#0e2339;stroke-width:.6;cursor:pointer;transition:r .15s}#map circle.d:hover{r:7;stroke:#fff}
+#map circle.s3{fill:#e2564d}#map circle.s2{fill:#e9a23b}#map circle.s1{fill:#d5c34a}
+/* szakaszok */
+section.sec{padding:30px 0 6px}
+.sec h2{margin:0 0 2px;font-size:23px}.sec .hint{margin:0 0 16px;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .n{font-family:var(--serif);font-size:34px;line-height:1;font-weight:700}.kpi .l{margin-top:6px;font-size:13px;color:var(--mute)}.kpi .p{font-size:12px;color:var(--mute);margin-top:2px}
+.kpi.hot .n{color:var(--red)}
+.alerts{display:grid;gap:10px;margin-top:18px}
+.alert{display:flex;gap:13px;align-items:flex-start;border-radius:12px;padding:13px 15px;border:1px solid var(--line);background:var(--card);border-left:5px solid var(--mute)}
+.alert.s3{border-left-color:var(--red);background:var(--redbg)}.alert.s2{border-left-color:var(--amb);background:var(--ambbg)}.alert.ok{border-left-color:var(--grn);background:var(--grnbg)}
+.alert .ic{width:22px;height:22px;margin-top:2px}.alert b{display:block}.alert small{color:var(--mute);font-size:13px}.alert .btn{margin-left:auto;align-self:center;white-space:nowrap}
+.charts{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+@media(max-width:900px){.charts{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 2px;font-size:16.5px}.panel .cap{font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.panel.wide{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.chart text{font-size:10.5px;fill:var(--mute);font-family:system-ui,sans-serif}.chart .grid{stroke:var(--line);stroke-width:1}
+.chart rect.b3{fill:#c9433b}.chart rect.b2{fill:#dd9a2e}.chart rect.b1{fill:#cdb93e}
+.hbars{display:grid;gap:7px}
+.hb{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;border:0;background:none;text-align:left;padding:2px 0;width:100%}
+.hb .t{height:12px;border-radius:3px;background:var(--bg);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--navy2);border-radius:3px}
+.hb:hover .t i{background:var(--link)}.hb .c{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.hb .t i{background:#3b6f9f}}
+@media(max-width:520px){.hb{grid-template-columns:110px 1fr 30px}}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}.lg span{display:inline-flex;align-items:center;gap:5px}
+/* lista */
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:0 0 12px}
+.seg button{border:0;background:none;padding:8px 18px;border-radius:7px;font-weight:700;font-size:13.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill.rm{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.count{color:var(--mute);font-size:13px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.verdict{margin:0 0 14px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-left:5px solid var(--mute);display:flex;gap:12px}
+.verdict .ic{width:24px;height:24px;margin-top:2px}.verdict b{font-family:var(--serif);font-size:18px}.verdict small{display:block;color:var(--mute);margin-top:3px}
+.verdict.s3{border-left-color:var(--red);background:var(--redbg)}.verdict.s2{border-left-color:var(--amb);background:var(--ambbg)}.verdict.s1{border-left-color:#c2ad25;background:var(--yelbg)}.verdict.ok{border-left-color:var(--grn);background:var(--grnbg)}
+/* kártya */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow);display:grid;grid-template-columns:6px 1fr;overflow:hidden}
+.card .rail{background:var(--line)}.card.s3 .rail{background:var(--red)}.card.s2 .rail{background:var(--amb)}.card.s1 .rail{background:#c2ad25}
+.card.flash{animation:flash 1.8s}@keyframes flash{0%,55%{box-shadow:0 0 0 3px #4d9de0}100%{box-shadow:var(--shadow)}}
+.main{padding:14px 18px 14px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.sev{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.sev.s3{color:var(--red)}.sev.s2{color:var(--amb)}.sev.s1{color:var(--yel)}
+.tag{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:5px;padding:0 7px;color:var(--mute)}
+.tag.new{background:var(--navy);color:#fff;border-color:var(--navy)}.tag.mine{background:var(--ambbg);color:var(--amb);border-color:var(--amb)}
+.card h3{margin:0 0 2px;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 10px;overflow-wrap:anywhere}
+dl.facts{margin:0;display:grid;gap:8px}
+dl.facts>div{display:grid;grid-template-columns:130px 1fr;gap:12px;font-size:14.5px}
+dl.facts dt{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding-top:2px}
+dl.facts dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){dl.facts>div{grid-template-columns:1fr;gap:1px}}
+.src{font-size:10.5px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute);margin-left:4px;white-space:nowrap}
+.fine{font-size:12.5px;color:var(--mute);margin-top:2px}
+.act{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.act .btn{font-size:13px;padding:6px 12px}
+.hd{cursor:pointer;border-radius:8px}.hd:hover h3{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.sum{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+.chev{display:inline-flex;align-items:center;gap:5px;color:var(--mute);font-size:12.5px;font-weight:700;margin-top:2px}
+.chev .ic{transition:transform .2s}.card.open .chev .ic{transform:rotate(180deg)}
+.cbody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.card.open .pic{cursor:zoom-in}
+.more{margin-top:12px;font-size:14px}.more img{max-width:200px;border-radius:6px;margin:3px 6px 3px 0;border:1px solid var(--line)}
+.more .items{white-space:pre-line;background:var(--bg);padding:9px 11px;border-radius:8px;font-size:13px;max-height:190px;overflow:auto}
+.more .m{color:var(--mute);font-size:13px}
+.pics{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 14px;align-items:center}
+.pic{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px;height:154px;min-width:90px;display:grid;place-items:center;cursor:pointer}
+.pic:hover{border-color:var(--ink)}.pic{flex:0 0 auto;max-width:100%}.pic img{max-height:142px;width:auto;max-width:min(210px,70vw);object-fit:contain;display:block}
+#lb{max-width:min(92vw,900px);background:#fff;padding:10px}#lb img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
+#lb .x{position:absolute;right:8px;top:8px;border:1px solid #ccc;background:#fff;color:#14202e;border-radius:8px;width:34px;height:34px;display:grid;place-items:center}
+.grp{display:flex;align-items:baseline;gap:10px;margin:20px 0 10px}.grp h3{margin:0;font-size:19px}.grp span{color:var(--mute);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.tiles{grid-template-columns:repeat(2,1fr);gap:10px}}
+.tile{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-width:0}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tile .tb{display:block;height:5px;background:var(--line)}.tile.s3 .tb{background:var(--red)}.tile.s2 .tb{background:var(--amb)}.tile.s1 .tb{background:#c2ad25}
+.tile .ti{display:grid;place-items:center;height:172px;padding:8px;background:#fff;border-bottom:1px solid var(--line)}
+.tile .ti img{max-width:100%;max-height:156px;object-fit:contain;display:block}
+.tile .ti.ph{background:var(--bg);color:var(--mute)}.tile .ti.ph .ic{width:42px;height:42px;stroke-width:1.4}
+.tile .tt{display:flex;flex-direction:column;gap:4px;padding:10px 12px 13px}
+.tile .tm{display:flex;gap:4px 9px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--mute)}
+.tile .ttl{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tile .tsub{font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dd{max-width:760px;overflow-x:hidden}#dd .dlg{overflow-wrap:anywhere}#dd .meta{padding-right:44px}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}.moreBtn{display:flex;margin:6px auto 0}
+/* dialog, toast */
+dialog{border:0;border-radius:14px;padding:0;max-width:580px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(8,16,26,.6)}
+.dlg{padding:22px 22px 24px;position:relative}.dlg h2{margin:0 0 2px;font-size:22px}.dlg h3{margin:20px 0 6px;font-size:15px}
+.dlg .x{position:absolute;right:14px;top:14px;border:1px solid var(--line);background:var(--card);border-radius:8px;width:34px;height:34px;display:grid;place-items:center}
+.dlg input[type=text]{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tg{display:inline-flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;font-size:13px}
+.tg button{border:0;background:var(--line);border-radius:50%;width:20px;height:20px;padding:0;display:grid;place-items:center}.tg .ic{width:12px;height:12px}
+.lvbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}.lvbar i{display:block;height:100%;background:var(--grn)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:12.5px;display:grid;grid-template-columns:30px 1fr;gap:9px;align-items:center}
+.badge .ic{width:26px;height:26px;color:var(--grn)}.badge b{display:block;font-size:13px}.badge.off{opacity:.5}.badge.off .ic{color:var(--mute)}
+.mute{color:var(--mute);font-size:13px}.danger{color:var(--red)}
+.toasts{position:fixed;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:50}
+.toast{background:var(--navy);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13.5px;box-shadow:0 6px 24px rgba(0,0,0,.3);animation:pop .3s,out .4s 3s forwards}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}@keyframes out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+footer{margin-top:34px;background:var(--navy);color:#a9bbd0;font-size:12.5px;padding:24px 0 34px}footer a{color:#cfe0f3}footer b{color:#e9eef5}
+@media(max-width:520px){.me .lvn{display:none}.card h3{font-size:18px}.main{padding:12px 13px}}
+.szq{width:100%;max-width:460px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:12px}
+.szl details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:0 14px}
+.szl summary{cursor:pointer;padding:11px 0;font-family:var(--serif);font-weight:700;font-size:15px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.szl summary small{font-family:inherit;font-weight:500;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.szl .szb{padding:0 0 12px;font-size:14px;line-height:1.55}.szl .szb p{margin:0 0 8px}
+.reslist{display:grid;gap:10px}
+.rr{display:grid;grid-template-columns:6px 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.rr .rb{background:#c2ad25}.rr.s3 .rb{background:var(--red)}.rr.s2 .rb{background:var(--amb)}
+.rr .rc{padding:11px 14px;display:grid;gap:5px;min-width:0}
+.rr .rt{font-family:var(--serif);font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.rr .rs{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.rr .rm{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.rr .bar{height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden;max-width:360px}
+.rr .bar i{position:absolute;left:0;top:0;bottom:0;background:#c2ad25}.rr.s3 .bar i{background:var(--red)}.rr.s2 .bar i{background:var(--amb)}
+.rr .bar b{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--ink)}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</defs></svg>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top"><span class="mk"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg></span><span><b>biztosfalat.hu</b><small>hatósági élelmiszerbiztonsági adatok, naponta frissítve</small></span></a>
+  <nav class="tnav"><a href="szotar.html">Veszélyek szótára</a></nav>
+  <button class="me" id="meBtn" aria-label="Profil, szint és jelvények"><svg class="ic"><use href="#i-user"/></svg><span class="lvn" id="lvName">Kezdő</span><span class="xp"><i id="xpFill"></i></span></button>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="kick">Fogyasztói tájékoztató</div>
+    <h1>Mit közölt a hatóság erről a helyről vagy termékről?</h1>
+    <p class="lead">Keressen rá egy étterem, bolt, márka vagy termék nevére. Az oldal a NÉBIH nyilvános termékvisszahívásait és élelmiszer-jogsértéseit gyűjti össze, a cégnevek helyett lehetőség szerint a konkrét üzlet vagy étterem nevével.</p>
+    <div class="search">
+      <div class="in"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Étterem, bolt, márka, termék, város vagy utca" autocomplete="off" aria-label="Keresés"></div>
+      <button class="btn gold" id="nearBtn" type="button"><svg class="ic"><use href="#i-nav"/></svg>Közelemben</button>
+    </div>
+    <div class="quick" id="try"></div>
+    <div class="legend"><span><i class="sw s3"></i>Súlyos</span><span><i class="sw s2"></i>Közepes</span><span><i class="sw s1"></i>Enyhébb</span></div>
+  </div>
+  <div class="mapcard">
+    <header><b>Ellenőrzött helyszínek</b><span id="mapCount"></span></header>
+    <svg id="map" viewBox="0 0 540 335" role="img" aria-label="Magyarország térképe az ellenőrzött helyszínekkel"></svg>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="alerts" id="alerts"></div>
+
+  <section class="sec" id="lista">
+    <h2>Közlések</h2><p class="hint">Hivatalos közlések magyarázattal. A színes jelölés a súlyosságot mutatja; egy termékre kattintva megnyílnak a részletek, a „NÉBIH” hivatkozás az eredeti közlésre visz.</p>
+    <div id="verdict" aria-live="polite"></div>
+    <div class="seg" role="group" aria-label="Típus"><button data-k="all" aria-pressed="true">Mind</button><button data-k="r" aria-pressed="false">Termékek</button><button data-k="v" aria-pressed="false">Helyek</button></div>
+    <div class="filters" id="filters"></div>
+    <p class="count" id="count"></p>
+    <main id="feed"></main>
+  </section>
+
+  <section class="sec" id="szermaradek" hidden>
+    <h2>Növényvédőszer-maradék zöldségben és gyümölcsben</h2>
+    <p class="hint">Hatósági mintavétel során a megengedettnél több szermaradékot mértek. A forgalmazó nevét csak cégeknél közöljük; magánszemély termelők adatait nem jelenítjük meg. A mérés egy adott mintára vonatkozik, nem az egész termékkörre.</p>
+    <div class="reslist" id="resList"></div>
+  </section>
+
+  <section class="sec" id="attekintes">
+    <h2>Statisztika</h2><p class="hint">A hatósági közlések alakulása. Az oszlopokra és sávokra kattintva szűrheti a fenti listát.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="panel"><h3>Új közlések hetente</h3><p class="cap">Az elmúlt 26 hét, súlyosság szerint</p><svg class="chart" id="weekly" viewBox="0 0 600 190" role="img" aria-label="Heti közlések"></svg>
+        <div class="lg"><span><i class="sw s3"></i>Súlyos</span><span><i class="sw s2"></i>Közepes</span><span><i class="sw s1"></i>Enyhébb</span></div></div>
+      <div class="panel"><h3>Leggyakoribb problémák</h3><p class="cap">Ellenőrzött helyek, elmúlt 90 nap</p><div class="hbars" id="hazBars"></div></div>
+      <div class="panel wide"><div class="two"><div><h3>Tevékenység szerint</h3><p class="cap">Jogsértések az elmúlt 12 hónapban</p><div class="hbars" id="secBars"></div></div>
+        <div><h3>Települések Budapesten kívül</h3><p class="cap" id="cityCap">Jogsértések az elmúlt 12 hónapban</p><div class="hbars" id="cityBars"></div></div></div></div>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  Az adatok a Nemzeti Élelmiszerlánc-biztonsági Hivatal (NÉBIH) nyilvános közléseiből származnak (<a href="__RECALL_URL__" target="_blank" rel="noopener">visszahívások</a>, <a href="__VIOL_URL__" target="_blank" rel="noopener">jogsértések</a>, <a href="https://portal.nebih.gov.hu/kifogasolt-novenyvedoszer-maradek-jogsertesek" target="_blank" rel="noopener">szermaradék</a>); ez az oldal nem a NÉBIH oldala.
+  A hatóság a jogsértőt jogi személyként nevezi meg; a „azonosított hely” megjelölés <b>automatikus következtetés</b> a közölt címből, az OpenStreetMap (© OpenStreetMap-közreműködők), a Google Térkép és nyilvános webes keresések alapján, nem hivatalos azonosítás, tévedhet.
+  Egy ellenőrzés egy adott időpont állapotát rögzíti; a hely azóta javíthatott. A találat hiánya nem garancia a megfelelőségre. A hivatalos közlés az irányadó. A cégek vezetőinek magánszemély-adatait nem közöljük.
+  A profil, a pontok és a kamra adatai kizárólag az Ön böngészőjében tárolódnak. Utolsó adatfrissítés: <span id="last"></span>.
+</div></footer>
+
+<dialog id="dd"><div class="dlg" id="ddBody"></div></dialog>
+<dialog id="lb"><button class="x" data-lbclose="1" aria-label="Bezárás"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><img id="lbImg" alt=""></dialog>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const DATA=__DATA__;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ic=(n,s)=>`<svg class="ic"${s?` style="${s}"`:""} aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const DAY=864e5,T0=new Date();T0.setHours(0,0,0,0);
+const age=d=>Math.round((T0-new Date(d+"T00:00:00"))/DAY);
+const fmt=d=>d.replace(/-/g,".")+".";
+const ageLabel=a=>a<=0?"ma":a===1?"tegnap":a<31?`${a} napja`:a<365?`${Math.round(a/30)} hónapja`:`${(a/365).toFixed(1).replace(".",",")} éve`;
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const todayStr=()=>ds(new Date()),yesterdayStr=()=>ds(new Date(Date.now()-DAY));
+const shortName=n=>String(n||"").replace(/\b(Korlátolt Felelősségű Társaság|Kft\.?|Zrt\.?|Nyrt\.?|Bt\.?|Kkt\.?|e\.v\.|Egyesülés|Közkereseti Társaság|Betéti Társaság)\b/gi,"").replace(/\s+/g," ").replace(/[ ,.\-–]+$/,"").trim()||n;
+const cityOf=x=>{const c=x.site&&x.site.city||"";return /^bp\.?$/i.test(c.trim())?"Budapest":c};
+$("#last").textContent=new Date(DATA.generated).toLocaleString("hu-HU");
+
+/* ---------- szövegek ---------- */
+const CAT={allergen:"Allergén / glutén",micro:"Baktérium / penész",foreign:"Idegen anyag",chem:"Vegyszer / szermaradék",other:"Egyéb"};
+const CATPLAIN={
+ micro:{what:"Kórokozó baktérium vagy penész lehet a termékben, amely ételmérgezést okozhat.",do:"Ne fogyassza el. Tartsa külön, és kövesse a NÉBIH-közlésben szereplő utasításokat (visszavitel, tájékoztatás)."},
+ allergen:{what:"A csomagoláson nem jelölt allergén lehet benne, vagy a megengedettnél több glutént tartalmaz.",do:"Ha érzékeny az érintett összetevőre, ne fogyassza el. Más fogyasztóra jellemzően nem jelent veszélyt."},
+ foreign:{what:"Idegen anyag (pl. üveg-, fém-, műanyag- vagy csontdarab) kerülhetett a termékbe.",do:"Ne fogyassza el, és a részletekben ellenőrizze a tétel azonosítóit."},
+ chem:{what:"A megengedettnél több szermaradék vagy szennyező anyag lehet benne.",do:"Elővigyázatosságból ne fogyassza el az érintett tételeket."},
+ other:{what:"Minőségi, jelölési vagy összetételi okból vonták vissza.",do:"Ellenőrizze az azonosítókat a részletekben, és kövesse a NÉBIH utasítását."}};
+const HP={pest:"Kártevő (pl. rágcsáló, csótány) jelenlétét állapították meg.",unsafe:"Egészségre ártalmas vagy romlott élelmiszert találtak.",hygiene:"Higiéniai hiányosságot állapítottak meg (tisztaság, tárolás, hűtés).",
+ expired:"Lejárt szavatosságú terméket tartottak forgalomban.",trace:"Jelöletlen vagy nem nyomon követhető árut találtak.",allergen:"Az allergének jelölése hiányos volt.",fraud:"Megtévesztő jelölést vagy értékesítést állapítottak meg."};
+const AP={suspended:"A működést felfüggesztették, vagy a helyet bezáratták.",withdrawn:"A kifogásolt árut kivonták a forgalomból.",fine:"Bírságot szabtak ki.",staff:"A munkavégzést korlátozták."};
+const SEVN={3:"Súlyos",2:"Közepes",1:"Enyhébb"},SEVI={3:"stop",2:"warn",1:"info"};
+const recallSev=x=>x.categories.some(c=>["micro","foreign","chem","allergen"].includes(c))?3:2;
+const violSev=x=>(x.hazards.includes("pest")||x.hazards.includes("unsafe")||x.actions.includes("suspended"))?3:(x.hazards.some(h=>["hygiene","allergen","expired"].includes(h))?2:1);
+const ALG={gluten:["Glutén",/glut|buza|arpa|rozs|\bzab/],milk:["Tej / laktóz",/\btej|laktoz|\bvaj\b|sajt|joghurt|tejszin/],egg:["Tojás",/\btojas/],
+ peanut:["Földimogyoró",/foldimogyor|mogyor/],nuts:["Diófélék",/diofele|mandula|kesudio|pisztac|mogyoro|\bdio\b|pekan|makadam/],soy:["Szója",/szoja/],
+ fish:["Hal",/\bhal\b|\bhalat|halfile|tonhal|lazac/],shell:["Rákfélék",/rakfele|garnela|homar|\brak\b/],mollusc:["Puhatestűek",/puhatest|kagylo|csiga|polip/],
+ celery:["Zeller",/zeller/],mustard:["Mustár",/mustar/],sesame:["Szezám",/szezam/],sulphite:["Kén-dioxid / szulfit",/kendioxid|szulfit/],lupin:["Csillagfürt",/csillagfurt/]};
+
+/* ---------- adatok ---------- */
+const lastRun=r=>r[r.length-1]||{new:[],updated:[],first_run:false};
+const RUN={r:lastRun(DATA.recalls.runs),v:lastRun(DATA.violations.runs)};
+const NEW={r:new Set(RUN.r.first_run?[]:RUN.r.new),v:new Set(RUN.v.first_run?[]:RUN.v.new)};
+const venueInfo=x=>{const v=x.venue||{},ms=v.matches||[],c=v.confidence||"none";return{ms,c,strong:ms.length>0&&(c==="name"||c==="multi")}};
+const RECALLS=Object.values(DATA.recalls.items).filter(x=>!x.missing).map(x=>({...x,kind:"r",key:"r-"+x.id,sev:recallSev(x),
+  h:norm([x.title,x.problem,x.details_text,Object.values(x.meta||{}).join(" ")].join(" "))}));
+const VIOL=Object.values(DATA.violations.items).filter(x=>!x.missing).map(x=>{const vi=venueInfo(x);return{...x,kind:"v",key:"v-"+x.id,sev:violSev(x),
+  h:norm([x.name,x.activity,x.address_raw,x.items,x.description,x.site?cityOf(x)+" "+x.site.city+" "+x.site.street:"",vi.ms.map(m=>m.name).join(" ")].join(" "))}});
+const ALL=[...RECALLS,...VIOL].sort((a,b)=>b.date.localeCompare(a.date)||(b.sev-a.sev));
+const byKey=Object.fromEntries(ALL.map(x=>[x.key,x]));
+const coKey=n=>norm(shortName(n)).replace(/[^a-z0-9]+/g," ").trim();
+const CO={};VIOL.forEach(x=>{const k=coKey(x.name);if(k.length>=4)(CO[k]=CO[k]||[]).push(x)});
+const sameCo=x=>(CO[coKey(x.name)]||[]).filter(y=>y.key!==x.key);
+const isNew=x=>NEW[x.kind].has(x.id);
+
+/* ---------- mentett állapot, szintek ---------- */
+const KEY="bf.v1";
+let S={xp:0,streak:0,best:0,last:"",badges:{},checks:0,opened:0,pantry:[],allergens:[],city:"",near:0,shared:0,d:{day:"",s:0,o:0,ids:[]}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const LEVELS=[[0,"Kezdő"],[30,"Érdeklődő"],[90,"Tájékozott"],[180,"Gyakorlott"],[320,"Szakértő"],[520,"Mester"]];
+const lvl=xp=>{let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});const n=LEVELS[i+1];return{i,name:LEVELS[i][1],pct:n?(xp-LEVELS[i][0])/(n[0]-LEVELS[i][0])*100:100,next:n?n[0]:null}};
+const BADGES=[
+ ["first","Első ellenőrzés","Keressen rá valamire",s=>s.checks>=1],["pantry","Kamra-ellenőr","Adjon meg 5 terméket a kamrájából",s=>s.pantry.length>=5],
+ ["allergy","Allergiaprofil","Jelölje meg az allergiáit",s=>s.allergens.length>=1],["home","Helyi tájékozódás","Adja meg a települését",s=>!!s.city],
+ ["near","Környék-ellenőrzés","Használja a „Közelemben” funkciót",s=>s.near>=1],["open","Alapos olvasó","Nyisson meg 10 részletes közlést",s=>s.opened>=10],
+ ["s3","Három napos sorozat","3 egymást követő napon látogasson vissza",s=>s.best>=3],["s7","Heti sorozat","7 egymást követő napon látogasson vissza",s=>s.best>=7],
+ ["share","Továbbadott figyelmeztetés","Osszon meg egy közlést",s=>s.shared>=1]];
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;$("#toasts").append(e);setTimeout(()=>e.remove(),3500)}
+function checkBadges(){BADGES.forEach(([id,n,,f])=>{if(!S.badges[id]&&f(S)){S.badges[id]=todayStr();toast("Új jelvény: "+n)}})}
+function award(n,why){const before=lvl(S.xp).i;S.xp+=n;toast(`+${n} pont – ${why}`);const l=lvl(S.xp);if(l.i>before)toast("Új szint: "+l.name);checkBadges();save();paintMe()}
+function daily(){S.d=S.d&&S.d.day===todayStr()?S.d:{day:todayStr(),s:0,o:0,ids:[]}}
+function visit(){daily();const t=todayStr();if(S.last===t)return;S.streak=S.last===yesterdayStr()?S.streak+1:1;S.best=Math.max(S.best||0,S.streak);S.last=t;
+  setTimeout(()=>award(5,S.streak>1?`${S.streak}. egymást követő nap`:"napi látogatás"),700)}
+function paintMe(){const l=lvl(S.xp);$("#lvName").textContent=l.name;$("#xpFill").style.width=l.pct+"%"}
+
+/* ---------- személyes relevancia ---------- */
+const pantryHit=x=>S.pantry.filter(p=>{const w=norm(p).split(/\s+/).filter(t=>t.length>=3);return w.length&&w.every(t=>x.h.includes(t))});
+const algHit=x=>S.allergens.filter(k=>ALG[k]&&((x.kind==="r"&&x.categories.includes("allergen"))||(x.kind==="v"&&x.hazards.includes("allergen")))&&ALG[k][1].test(x.h));
+const cityHit=x=>{const c=norm(S.city).trim();return x.kind==="v"&&age(x.date)<=60&&c.length>=3&&norm(cityOf(x)).includes(c)};
+function mineTags(x){const t=[];if(x.kind==="r")pantryHit(x).forEach(p=>t.push("a kamrában: "+p));algHit(x).forEach(k=>t.push("allergia: "+ALG[k][0]));if(cityHit(x))t.push("az Ön települése");return t}
+
+/* ---------- nézet ---------- */
+const V={kind:"all",when:"all",sev:0,mine:false,haz:"",sec:"",near:null,radius:5,q:"",limit:20,pin:null};
+const dist=x=>{const v=x.venue;if(!V.near||!v||v.lat==null||v.lon==null)return null;const la=+v.lat,lo=+v.lon;if(isNaN(la)||isNaN(lo))return null;
+  const R=6371,p=Math.PI/180,a=Math.sin((la-V.near.lat)*p/2)**2+Math.cos(V.near.lat*p)*Math.cos(la*p)*Math.sin((lo-V.near.lon)*p/2)**2;return 2*R*Math.asin(Math.sqrt(a))};
+function rows(){
+  const w=norm(V.q).trim().split(/\s+/).filter(Boolean);
+  let r=ALL.filter(x=>(V.kind==="all"||x.kind===V.kind)&&(V.when==="all"||age(x.date)<=+V.when)&&(!V.sev||x.sev>=V.sev)&&(!V.haz||(x.kind==="v"&&x.hazards.includes(V.haz)))&&(!V.sec||(x.kind==="v"&&x.sector===V.sec))&&(!w.length||w.every(t=>x.h.includes(t)))&&(!V.mine||mineTags(x).length));
+  if(V.near){r=r.filter(x=>x.kind==="v").map(x=>({x,d:dist(x)})).filter(o=>o.d!=null&&o.d<=V.radius).sort((a,b)=>a.d-b.d).map(o=>(o.x._d=o.d,o.x))}
+  return r}
+
+/* ---------- kártya ---------- */
+function locBlock(x){
+  const s=x.site,{ms,c,strong}=venueInfo(x),addr=s?`${esc(s.street)}, ${esc(s.zip)} ${esc(s.city)}`:esc((x.address_raw||"").slice(0,110));
+  const SRC={osm:"OSM","osm-név":"OSM",gmaps:"Google Térkép",web:"web"};
+  const chipsOf=m=>(m.sources||[m.src||"osm"]).filter((v,i,a)=>a.indexOf(v)===i).map(k=>`<span class="src">${esc(SRC[k]||k)}</span>`).join("");
+  const nm=m=>(m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.name)}</b></a>`:`<b>${esc(m.name)}</b>`)+chipsOf(m);
+  const maplink=`<a href="${esc(x.map)}" target="_blank" rel="noopener">megnyitás térképen</a>`;
+  let ident;
+  if(strong)ident=ms.slice(0,2).map(nm).join(", ")+` <span class="mute">(a név egyezik a cégével)</span>`;
+  else if(c==="single")ident=nm(ms[0])+` <span class="mute">(valószínű, az egyetlen élelmiszeres hely a címen)</span>`;
+  else if(c==="multiple")ident=ms.slice(0,4).map(nm).join(", ")+` <span class="mute">(a címen több hely működik, nem megállapítható, melyik érintett)</span>`;
+  else ident=`<span class="mute">Nem sikerült egyértelműen azonosítani.</span>`;
+  const web=(x.web||[]).filter(w=>w.addr).slice(0,2);
+  return {addr:`${addr} · ${maplink}`,ident,fine:ms.length?"Automatikus következtetés nyilvános adatokból, nem hivatalos azonosítás.":"",
+    web:web.length?web.map(w=>`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc((w.title||w.domain||"link").slice(0,50))}</a>`).join(" · "):""}}
+const picBtn=(u,t)=>`<button class="pic" type="button" data-zoom="${esc(u)}" aria-label="Termékkép nagyítása"><img src="${esc(u)}" alt="${esc(t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.pic').style.display='none'"></button>`;
+function card(x){
+  const a=age(x.date),tags=mineTags(x);
+  const meta=`<span class="sev s${x.sev}">${ic(SEVI[x.sev])}${SEVN[x.sev]}</span><span>${ic(x.kind==="r"?"box":"pin")} ${x.kind==="r"?"Termék":"Hely"}</span><span>${fmt(x.date)} (${ageLabel(a)})</span>`+
+    (isNew(x)?'<span class="tag new">Új</span>':"")+tags.map(t=>`<span class="tag mine">${esc(t)}</span>`).join("")+
+    (V.near&&x._d!=null?`<span>${x._d<1?Math.round(x._d*1000)+" m":x._d.toFixed(1).replace(".",",")+" km"}</span>`:"");
+  let head,facts,more,pics="",sum="";
+  if(x.kind==="r"){
+    const p=CATPLAIN[x.categories[0]||"other"];
+    head=`<h3>${esc(x.title)}</h3><p class="sub">${esc(x.categories.map(k=>CAT[k]).join(" · ")||CAT.other)}</p>`;
+    const imgs=x.images||[];
+    pics=imgs.length?`<div class="pics">${imgs.slice(0,3).map(u=>picBtn(u,x.title)).join("")}${imgs.length>3?`<span class="mute">+${imgs.length-3} további kép a részletek között</span>`:""}</div>`:"";
+    sum=imgs.length?"":`<p class="sum">${esc(x.problem)}</p>`;
+    const mk=(x.meta||{})["Márka"]||(x.meta||{})["Márkák"],mf=(x.meta||{})["Gyártó"],bm=[mk,mf].filter(Boolean);
+    const fw=(x.meta||{})["Forgalmazók"]||(x.meta||{})["Forgalmazó"];
+    facts=(bm.length?`<div><dt>Márka, gyártó</dt><dd>${bm.map(esc).join(" · ")}</dd></div>`:"")+(fw?`<div><dt>Hol kapható</dt><dd>${esc(fw)}</dd></div>`:"")+`<div><dt>A közlés oka</dt><dd>${esc(x.problem)}</dd></div><div><dt>Mit jelent</dt><dd>${p.what}</dd></div><div><dt>Mit tegyen</dt><dd>${p.do}</dd></div>`;
+    more=`${imgs.length>3?`<div class="pics">${imgs.slice(3).map(u=>picBtn(u,x.title)).join("")}</div>`:""}${(x.details_html||"").replace(/<img[^>]*>/g,"").replace(/<p>\s*<strong>\s*K[ée]p(?:ek)?\s+a\s+term[^<]*<\/strong>\s*<\/p>/gi,"")}`;
+  }else{
+    const vi=venueInfo(x),L=locBlock(x),main=vi.strong?vi.ms[0].name:shortName(x.name),desc=x.description||"";
+    const what=x.hazards.map(h=>HP[h]).filter(Boolean),acts=x.actions.map(k=>AP[k]).filter(Boolean);
+    sum=`<p class="sum">${esc((what[0]||desc.slice(0,160))+(what.length>1?` (+${what.length-1} további)`:""))}${acts.length?" "+esc(acts[0]):""}</p>`;
+    head=`<h3>${esc(main)}</h3><p class="sub">${vi.strong?`Cég: ${esc(x.name)} · `:""}${esc(DATA.sectors[x.sector]||"")}${x.activity?" · "+esc(x.activity):""}</p>`;
+    facts=`<div><dt>Cím</dt><dd>${L.addr}</dd></div><div><dt>Azonosított hely</dt><dd>${L.ident}${L.fine?`<div class="fine">${L.fine}</div>`:""}${L.web?`<div class="fine">Webes találat a címre: ${L.web}</div>`:""}</dd></div>`+
+      `<div><dt>Megállapítás</dt><dd>${what.length?what.join(" "):esc(desc.slice(0,220))}</dd></div>`+
+      (acts.length?`<div><dt>Intézkedés</dt><dd>${acts.join(" ")}${x.fine?` (${(+x.fine).toLocaleString("hu-HU")} Ft)`:""}</dd></div>`:"")+
+      (sameCo(x).length?`<div><dt>Ugyanez a cég</dt><dd>${sameCo(x).length} további közlés: ${sameCo(x).slice(0,4).map(y=>`<a href="#${y.key}" data-goto="${y.key}">${fmt(y.date)}${y.site?" ("+esc(y.site.city)+")":""}</a>`).join(", ")}${sameCo(x).length>4?" ...":""}<div class="fine">Cégnév egyezése alapján; a hatóság közlésében szereplő cégek között ismétlődő jogsértés.</div></dd></div>`:"")+
+      ((x.co_web||[]).length?`<div><dt>A cég termékei</dt><dd>${x.co_web.map(w=>`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a> <span class="mute">(${esc(w.domain)})</span>`).join("<br>")}<div class="fine">Nyilvános webes találatok a cégről (termékek, márkák, értékesítés); automatikus keresés, a pontosságot nem garantáljuk.</div></dd></div>`:"")+
+      `<div><dt>Értelmezés</dt><dd>Az ellenőrzés időpontjának állapotát rögzíti; a hely azóta javíthatott.</dd></div>`;
+    more=`${x.items?`<p><b>Érintett termékek:</b></p><div class="items">${esc(x.items)}</div>`:""}${desc?`<p>${esc(desc).replace(/\n/g,"<br>")}</p>`:""}`+
+      `${x.authority?`<p class="m">Megállapító hatóság: ${esc(x.authority)}</p>`:""}${(x.news_links||[]).map(l=>`<p><a href="${esc(l)}" target="_blank" rel="noopener">Kapcsolódó hír</a></p>`).join("")}`;
+  }
+  return `<article class="card s${x.sev}" id="${x.key}"><div class="rail"></div><div class="main">
+   <div class="hd" role="button" tabindex="0" aria-expanded="false" data-tg="1"><div class="meta">${meta}</div>${head}${pics}${sum}<span class="chev">${ic("down")}<em style="font-style:normal">Részletek</em></span></div>
+   <div class="cbody" hidden><dl class="facts">${facts}</dl><div class="more">${more}</div>
+    <div class="act"><button class="btn ghost" data-share="${x.key}">${ic("share")}Megosztás</button><a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${ic("ext")}A hivatalos közlés (NÉBIH)</a></div></div></div></article>`}
+
+function tile(x){
+  const imgs=x.images||[],tags=mineTags(x),M=x.meta||{},brand=M["Márka"]||M["Márkák"]||"";
+  return `<button type="button" class="tile s${x.sev}" id="${x.key}" data-open="${x.key}" aria-label="${esc(x.title)} – részletek"><span class="tb"></span>`+
+   `<span class="ti${imgs.length?"":" ph"}">${imgs.length?`<img src="${esc(imgs[0])}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()">`:ic("box")}</span>`+
+   `<span class="tt"><span class="tm"><span class="sev s${x.sev}">${ic(SEVI[x.sev])}${SEVN[x.sev]}</span><span>${fmt(x.date)}</span>${isNew(x)?'<span class="tag new">Új</span>':""}</span>`+
+   `<span class="ttl">${esc(x.title)}</span><span class="tsub">${esc(brand||x.categories.map(k=>CAT[k]).join(" · "))}</span>`+
+   (tags.length?`<span class="tm"><span class="tag mine">${esc(tags[0])}</span></span>`:"")+`</span></button>`}
+function recallDetail(x){
+  const a=age(x.date),tags=mineTags(x),p=CATPLAIN[x.categories[0]||"other"],imgs=x.images||[],M=x.meta||{};
+  const mk=M["Márka"]||M["Márkák"],mf=M["Gyártó"],bm=[mk,mf].filter(Boolean),fw=M["Forgalmazók"]||M["Forgalmazó"];
+  const facts=(bm.length?`<div><dt>Márka, gyártó</dt><dd>${bm.map(esc).join(" · ")}</dd></div>`:"")+(fw?`<div><dt>Hol kapható</dt><dd>${esc(fw)}</dd></div>`:"")+
+    `<div><dt>A közlés oka</dt><dd>${esc(x.problem)}</dd></div><div><dt>Mit jelent</dt><dd>${p.what}</dd></div>${hazFor(x).map(e=>`<div><dt>Háttér: ${esc(e.names[0])}</dt><dd>${esc(firstSent(e.t,420))} <a href="szotar.html#${encodeURIComponent(e.names[0])}">Teljes leírás a szótárban</a></dd></div>`).join("")}<div><dt>Mit tegyen</dt><dd>${p.do}</dd></div>`;
+  const det=(x.details_html||"").replace(/<img[^>]*>/g,"").replace(/<p>\s*<strong>\s*K[ée]p(?:ek)?\s+a\s+term[^<]*<\/strong>\s*<\/p>/gi,"");
+  return `<button class="x" data-close="1" aria-label="Bezárás">${ic("x")}</button>
+   <div class="meta"><span class="sev s${x.sev}">${ic(SEVI[x.sev])}${SEVN[x.sev]}</span><span>${ic("box")} Termék</span><span>${fmt(x.date)} (${ageLabel(a)})</span>${isNew(x)?'<span class="tag new">Új</span>':""}${tags.map(t=>`<span class="tag mine">${esc(t)}</span>`).join("")}</div>
+   <h2>${esc(x.title)}</h2><p class="sub">${esc(x.categories.map(k=>CAT[k]).join(" · ")||CAT.other)}</p>
+   ${imgs.length?`<div class="pics">${imgs.map(u=>picBtn(u,x.title)).join("")}</div>`:""}
+   <dl class="facts">${facts}</dl><div class="more">${det}</div>
+   <div class="act"><button class="btn ghost" data-share="${x.key}">${ic("share")}Megosztás</button><a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${ic("ext")}A hivatalos közlés (NÉBIH)</a></div>`}
+function openDetail(k){
+  const x=byKey[k];if(!x||x.kind!=="r")return;
+  $("#ddBody").innerHTML=recallDetail(x);$("#dd").showModal();noteOpen(k);try{history.replaceState(null,"","#"+k)}catch(e){}}
+function noteOpen(k){daily();if(!S.d.ids.includes(k)&&S.d.o<10){S.d.ids.push(k);S.d.o++;S.opened++;award(1,"részletek megnyitása")}}
+async function doShare(key){
+  const x=byKey[key],url=location.href.split("#")[0]+"#"+x.key,title=x.kind==="r"?`Visszahívott termék: ${x.title}`:`NÉBIH jogsértés: ${shortName(x.name)}`;
+  try{if(navigator.share)await navigator.share({title,text:title,url});else{await navigator.clipboard.writeText(url);toast("A hivatkozás a vágólapra került")}
+    if(S.shared<1){S.shared=1;award(10,"megosztás")}else{S.shared++;save()}}catch(err){}}
+
+/* ---------- megjelenítés ---------- */
+function paintVerdict(list){
+  const q=V.q.trim(),el=$("#verdict");
+  if(q.length<2){el.innerHTML="";return}
+  const red=list.filter(x=>x.sev===3).length,top=list.reduce((m,x)=>Math.max(m,x.sev),0),oldest=ALL[ALL.length-1].date;
+  if(!list.length)el.innerHTML=`<div class="verdict ok">${ic("ok")}<div><b>Nincs találat a(z) „${esc(q)}” kifejezésre</b><small>Ez kedvező, de nem garancia: a NÉBIH nem minden ellenőrzést közöl, a nyilvántartásunk ${fmt(oldest)} óta tartalmaz adatot. A hatóság a cégeket jogi személyként nevezi meg, ezért próbálkozzon a cégnévvel, a településsel vagy az utcával is.</small></div></div>`;
+  else el.innerHTML=`<div class="verdict s${top}">${ic(SEVI[top])}<div><b>${list.length} találat a(z) „${esc(q)}” kifejezésre${red?`, ebből ${red} súlyos`:""}</b><small>A legfrissebb közlés ${fmt(list[0].date)} (${ageLabel(age(list[0].date))}). Az alábbi kártyák leírják, mit állapítottak meg, és mit érdemes tenni.</small></div></div>`}
+function paintFeed(){
+  const pin=V.pin&&byKey[V.pin]&&byKey[V.pin].kind==="v"?byKey[V.pin]:null,list=rows().filter(x=>!pin||x.key!==pin.key);paintVerdict(list);
+  const R=list.filter(x=>x.kind==="r"),Pl=list.filter(x=>x.kind==="v"),lr=Math.round(V.limit*.6),lv=Math.round(V.limit/2),rs=R.slice(0,lr),vs=Pl.slice(0,lv);
+  $("#count").textContent=list.length?`${list.length} találat${V.near?`, ${V.radius} km-en belül`:""}`:"";
+  let h=pin?`<p class="count">Megosztott közlés <button class="btn ghost" id="unpin" style="padding:2px 10px">${ic("x")}Bezárás</button></p>${card(pin)}<p class="count" style="margin-top:16px">További találatok</p>`:"";
+  if(R.length)h+=`<div class="grp"><h3>Visszahívott termékek</h3><span>${R.length} tétel</span></div><div class="tiles">${rs.map(tile).join("")}</div>`+
+    (R.length>rs.length?`<button class="btn moreBtn" id="moreR">További termékek megjelenítése (${R.length-rs.length} van hátra)</button>`:"");
+  if(Pl.length)h+=`<div class="grp"><h3>Ellenőrzött helyek</h3><span>${Pl.length} tétel</span></div>${vs.map(card).join("")}`+
+    (Pl.length>vs.length?`<button class="btn moreBtn" id="moreV">További helyek megjelenítése (${Pl.length-vs.length} van hátra)</button>`:"");
+  if(!R.length&&!Pl.length)h+=`<div class="empty">${V.near?`${V.radius} km-en belül nincs ismert közlés. Ez kedvező, de nem garancia; próbáljon nagyobb körzetet.`:V.mine?"Önre vonatkozó közlés jelenleg nincs.":"Nincs találat. Próbálkozzon rövidebb vagy másik kifejezéssel."}</div>`;
+  $("#feed").innerHTML=h;
+  ["moreR","moreV"].forEach(id=>{const m=document.getElementById(id);if(m)m.onclick=()=>{V.limit+=20;paintFeed()}});
+  const up=$("#unpin");if(up)up.onclick=()=>{V.pin=null;history.replaceState(null,"",location.pathname);paintFeed()}}
+function paintFilters(){
+  const W=[["all","Minden időszak"],["7","7 nap"],["30","30 nap"],["90","90 nap"]];
+  let h=W.map(([k,n])=>`<button class="pill" data-w="${k}" aria-pressed="${V.when===k}">${n}</button>`).join("")+
+   `<button class="pill" data-sev="1" aria-pressed="${V.sev===3}">Csak súlyos</button><button class="pill" data-mine="1" aria-pressed="${V.mine}">Személyesen releváns</button>`;
+  if(V.haz)h+=`<button class="pill rm" data-haz="">${esc(DATA.hazards[V.haz])}${ic("x")}</button>`;
+  if(V.sec)h+=`<button class="pill rm" data-sec="">${esc(DATA.sectors[V.sec])}${ic("x")}</button>`;
+  if(V.near)h+=[1,5,20].map(r=>`<button class="pill" data-rad="${r}" aria-pressed="${V.radius===r}">${r} km</button>`).join("")+`<button class="pill rm" data-near="off">Közelem kikapcsolása${ic("x")}</button>`;
+  $("#filters").innerHTML=h}
+function paintKpis(){
+  const c=(k,a,b)=>ALL.filter(x=>x.kind===k&&age(x.date)>=a&&age(x.date)<=b).length,nn=NEW.r.size+NEW.v.size;
+  const K=[["r","Visszahívott termék","elmúlt 7 nap",c("r",0,7),c("r",8,14)],["v","Jogsértéssel érintett hely","elmúlt 7 nap",c("v",0,7),c("v",8,14)],["v","Jogsértéssel érintett hely","elmúlt 30 nap",c("v",0,30),c("v",31,60)]];
+  $("#kpis").innerHTML=K.map(([,l,p,n,prev])=>`<div class="kpi ${n?"hot":""}"><div class="n">${n}</div><div class="l">${l}</div><div class="p">${p} · az előző időszakban: ${prev}</div></div>`).join("")+
+   `<div class="kpi ${nn?"hot":""}"><div class="n">${nn}</div><div class="l">Új tétel</div><div class="p">a legutóbbi ellenőrzés óta</div></div>`}
+function paintAlerts(){
+  const out=[],pr=ALL.filter(x=>x.kind==="r"&&pantryHit(x).length),al=ALL.filter(x=>age(x.date)<=90&&algHit(x).length),cv=ALL.filter(cityHit);
+  const setup=!S.pantry.length&&!S.allergens.length&&!S.city;
+  if(pr.length)out.push(`<div class="alert s3">${ic("bell")}<div><b>A kamrájában lévő termék érintett lehet (${pr.length})</b><small>${pr.slice(0,2).map(x=>esc(x.title)).join(" · ")}</small></div><button class="btn" data-mine-go="1">Megtekintés</button></div>`);
+  if(al.length)out.push(`<div class="alert s3">${ic("bell")}<div><b>${al.length} friss közlés érinti az allergiáit</b><small>Az elmúlt 90 napból</small></div><button class="btn" data-mine-go="1">Megtekintés</button></div>`);
+  if(cv.length)out.push(`<div class="alert s2">${ic("bell")}<div><b>${cv.length} új jogsértés az Ön települése környékén (${esc(S.city)})</b><small>Az elmúlt 60 napból</small></div><button class="btn" data-mine-go="1">Megtekintés</button></div>`);
+  if(!out.length&&!setup)out.push(`<div class="alert ok">${ic("ok")}<div><b>A profilja alapján jelenleg nincs Önre vonatkozó közlés</b><small>Kamra: ${S.pantry.length} termék · allergia: ${S.allergens.length} · település: ${esc(S.city||"nincs megadva")}</small></div></div>`);
+  if(setup)out.push(`<div class="alert">${ic("shield")}<div><b>Személyre szabott figyelmeztetés</b><small>Adja meg az allergiáit, a települését és a kamrájában lévő termékeket; az oldal jelzi, ha egy közlés érinti Önt. Az adatok csak az Ön böngészőjében maradnak.</small></div><button class="btn" data-profile="1">Profil beállítása</button></div>`);
+  $("#alerts").innerHTML=out.join("")}
+function paintTry(){
+  const cities={};VIOL.filter(x=>x.site&&age(x.date)<=90).forEach(x=>{const c=cityOf(x);if(c.length>=4&&!/[.\d]/.test(c))cities[c]=(cities[c]||0)+1});
+  const top=Object.entries(cities).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+  $("#try").innerHTML="Gyakori keresések: "+[...top,"gluténmentes","Salmonella"].map(e=>`<button type="button" data-try="${esc(e)}">${esc(e)}</button>`).join("")}
+
+/* ---------- térkép ---------- */
+const HU=[[16.11,46.87],[16.45,47.00],[16.42,47.37],[16.52,47.50],[16.72,47.68],[17.07,47.71],[17.16,48.00],[17.50,47.87],[18.00,47.75],[18.70,47.80],[18.85,47.80],[19.05,48.02],[19.50,48.20],[20.00,48.22],[20.35,48.40],[20.80,48.55],[21.40,48.55],[22.15,48.40],[22.55,48.10],[22.90,47.95],[22.60,47.75],[22.00,47.50],[21.75,47.00],[21.40,46.75],[21.10,46.30],[20.50,46.15],[20.25,46.13],[19.90,46.15],[19.55,46.17],[19.10,45.95],[18.85,45.93],[18.40,45.78],[17.90,45.78],[17.40,45.95],[16.90,46.30],[16.60,46.48],[16.35,46.55],[16.20,46.65]];
+const DANUBE=[[17.16,48.00],[17.50,47.87],[18.00,47.75],[18.74,47.80],[19.05,47.70],[19.05,47.50],[18.95,47.20],[18.85,46.63],[18.95,46.18],[18.90,45.95]];
+const TISZA=[[22.15,48.38],[21.90,48.28],[21.40,47.92],[21.00,47.60],[20.70,47.45],[20.20,47.00],[20.15,46.60],[20.20,46.25]];
+const BALATON=[[17.25,46.78],[17.55,46.86],[17.85,46.95],[18.05,47.02]];
+const REF=[["Budapest",19.04,47.50],["Debrecen",21.63,47.53],["Szeged",20.15,46.25],["Pécs",18.23,46.07],["Győr",17.64,47.68],["Miskolc",20.78,48.10]];
+const PX=lon=>12+(lon-15.95)*73.4,PY=lat=>10+(48.7-lat)*108;
+const pts=a=>a.map(p=>PX(p[0]).toFixed(1)+","+PY(p[1]).toFixed(1)).join(" ");
+function paintMap(){
+  const dots=VIOL.filter(x=>x.venue&&x.venue.lat!=null&&x.venue.lon!=null&&!isNaN(+x.venue.lat)).sort((a,b)=>a.sev-b.sev);
+  $("#mapCount").textContent=`${dots.length} helyszín`;
+  $("#map").innerHTML=`<polygon class="land" points="${pts(HU)}"/><polyline class="river" points="${pts(DANUBE)}"/><polyline class="river" points="${pts(TISZA)}"/><polyline class="lake" points="${pts(BALATON)}"/>`+
+   REF.map(([n,lo,la])=>`<g class="ref"><circle cx="${PX(lo).toFixed(1)}" cy="${PY(la).toFixed(1)}" r="3.5"/><text x="${(PX(lo)+6).toFixed(1)}" y="${(PY(la)+3).toFixed(1)}">${n}</text></g>`).join("")+
+   dots.map(x=>`<circle class="d s${x.sev}" r="${x.sev===3?4.6:3.8}" cx="${PX(+x.venue.lon).toFixed(1)}" cy="${PY(+x.venue.lat).toFixed(1)}" data-key="${x.key}" tabindex="0" role="button" aria-label="${esc(shortName(x.name))}" fill-opacity=".82"><title>${esc((venueInfo(x).strong?venueInfo(x).ms[0].name:shortName(x.name))+" – "+fmt(x.date)+", "+SEVN[x.sev])}</title></circle>`).join("")}
+$("#map").addEventListener("click",e=>{const d=e.target.closest("circle[data-key]");if(d)gotoCard(d.dataset.key)});
+$("#map").addEventListener("keydown",e=>{if(e.key==="Enter"){const d=e.target.closest("circle[data-key]");if(d)gotoCard(d.dataset.key)}});
+
+/* ---------- grafikonok ---------- */
+function paintCharts(){
+  const dow=(T0.getDay()+6)%7,N=26,wk=Array.from({length:N},()=>({1:0,2:0,3:0}));
+  ALL.forEach(x=>{const w=Math.floor((age(x.date)+dow)/7);if(w>=0&&w<N)wk[w][x.sev]++});
+  const tot=w=>w[1]+w[2]+w[3],max=Math.max(4,...wk.map(tot)),W=600,H=190,pl=26,pb=22,pt=8,bw=(W-pl)/N,hh=H-pb-pt,MON=["jan","feb","márc","ápr","máj","jún","júl","aug","szept","okt","nov","dec"];
+  let s="";const step=max<=8?2:max<=20?5:10;
+  for(let v=0;v<=max;v+=step){const y=pt+hh-v/max*hh;s+=`<line class="grid" x1="${pl}" x2="${W}" y1="${y}" y2="${y}"/><text x="${pl-5}" y="${y+3}" text-anchor="end">${v}</text>`}
+  let lastM=-1;
+  for(let i=0;i<N;i++){const w=wk[N-1-i],x=pl+i*bw,wkStart=new Date(T0.getTime()-((N-1-i)*7+dow)*DAY);let y=pt+hh;
+    [3,2,1].forEach(sv=>{const h=w[sv]/max*hh;if(h>0){y-=h;s+=`<rect class="b${sv}" x="${(x+2).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"><title>${fmt(ds(wkStart))} hetétől: ${w[sv]} ${SEVN[sv].toLowerCase()}</title></rect>`}});
+    if(wkStart.getMonth()!==lastM){lastM=wkStart.getMonth();s+=`<text x="${x+2}" y="${H-6}">${MON[lastM]}</text>`}}
+  $("#weekly").innerHTML=s;
+  const hc={};VIOL.filter(x=>age(x.date)<=90).forEach(x=>x.hazards.forEach(h=>hc[h]=(hc[h]||0)+1));
+  const hs=Object.entries(hc).sort((a,b)=>b[1]-a[1]),hm=hs.length?hs[0][1]:1;
+  $("#hazBars").innerHTML=hs.length?hs.map(([k,n])=>`<button class="hb" data-haz="${k}" title="Szűrés a listában"><span>${esc(DATA.hazards[k]||k)}</span><span class="t"><i style="width:${n/hm*100}%"></i></span><span class="c">${n}</span></button>`).join(""):'<p class="mute">Nincs adat.</p>';
+  const sc={};VIOL.filter(x=>age(x.date)<=365).forEach(x=>sc[x.sector]=(sc[x.sector]||0)+1);
+  const ss=Object.entries(sc).sort((a,b)=>b[1]-a[1]),sm=ss.length?ss[0][1]:1;
+  $("#secBars").innerHTML=ss.map(([k,n])=>`<button class="hb" data-sec="${k}" title="Szűrés a listában"><span>${esc(DATA.sectors[k]||k)}</span><span class="t"><i style="width:${n/sm*100}%"></i></span><span class="c">${n}</span></button>`).join("");
+  const cc={};let bp=0;VIOL.filter(x=>x.site&&age(x.date)<=365).forEach(x=>{const c=cityOf(x);if(!c)return;if(c==="Budapest")bp++;else cc[c]=(cc[c]||0)+1});
+  const cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,8),cm=cs.length?cs[0][1]:1;
+  $("#cityCap").textContent=`Jogsértések az elmúlt 12 hónapban (Budapesten: ${bp})`;
+  $("#cityBars").innerHTML=cs.map(([k,n])=>`<button class="hb" data-city="${esc(k)}" title="Keresés a településre"><span>${esc(k)}</span><span class="t"><i style="width:${n/cm*100}%"></i></span><span class="c">${n}</span></button>`).join("")}
+function listTop(){$("#lista").scrollIntoView({behavior:"smooth"})}
+$("#attekintes").addEventListener("click",e=>{
+  const h=e.target.closest("[data-haz]");if(h){V.haz=h.dataset.haz;V.kind="v";V.pin=null;V.limit=20;syncSeg();paintFilters();paintFeed();listTop();return}
+  const sc=e.target.closest("[data-sec]");if(sc){V.sec=sc.dataset.sec;V.kind="v";V.pin=null;V.limit=20;syncSeg();paintFilters();paintFeed();listTop();return}
+  const c=e.target.closest("[data-city]");if(c){V.q=c.dataset.city;$("#q").value=V.q;V.kind="v";V.pin=null;V.limit=20;syncSeg();paintFeed();paintFilters();listTop()}});
+function syncSeg(){$$(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===V.kind))}
+function paintAll(){paintFilters();paintFeed();paintAlerts();paintKpis()}
+
+/* ---------- profil ---------- */
+function openProfile(){
+  const l=lvl(S.xp);
+  $("#dlgBody").innerHTML=`<button class="x" data-close="1" aria-label="Bezárás">${ic("x")}</button><h2>Profil</h2>
+  <p class="mute" style="margin:0">Tájékozottsági szint: <b>${l.name}</b> · ${S.xp} pont${l.next?` · még ${l.next-S.xp} pont a következő szintig`:""} · ${S.streak||1} napos sorozat (legjobb: ${S.best||1})</p>
+  <div class="lvbar"><i style="width:${l.pct}%"></i></div>
+  <h3>Település</h3><input type="text" id="pCity" value="${esc(S.city)}" placeholder="pl. Debrecen" maxlength="40"><p class="mute">Ha megadja, jelezzük az ottani friss jogsértéseket.</p>
+  <h3>Allergiák</h3><div class="filters" id="pAlg">${Object.entries(ALG).map(([k,v])=>`<button class="pill" data-alg="${k}" aria-pressed="${S.allergens.includes(k)}">${v[0]}</button>`).join("")}</div>
+  <h3>Kamra</h3><p class="mute">Írja be, mi van otthon (pl. „fenyőmag”, „Spar bio”, „Nutrend”); jelezzük, ha egy visszahívás érinti.</p>
+  <input type="text" id="pPantry" placeholder="Termék vagy márka, majd Enter" maxlength="50"><div class="tags" id="pTags">${S.pantry.map((p,i)=>`<span class="tg">${esc(p)}<button data-rm="${i}" aria-label="Törlés">${ic("x")}</button></span>`).join("")}</div>
+  <h3>Jelvények (${Object.keys(S.badges).length}/${BADGES.length})</h3><div class="badges">${BADGES.map(([id,n,d])=>`<div class="badge ${S.badges[id]?"":"off"}">${ic("award")}<div><b>${esc(n)}</b>${esc(S.badges[id]?"Megszerezve":d)}</div></div>`).join("")}</div>
+  <h3>Adatvédelem</h3><p class="mute">Mindez kizárólag az Ön böngészőjében tárolódik, sehová nem küldjük el. <button class="btn ghost danger" data-wipe="1">Összes adat törlése</button></p>`;
+  $("#dlg").showModal()}
+$("#dlg").addEventListener("click",e=>{
+  const t=e.target.closest("button")||e.target;
+  if(t.dataset.close||e.target===$("#dlg")){$("#dlg").close();return}
+  if(t.dataset.alg){const k=t.dataset.alg,i=S.allergens.indexOf(k);i>=0?S.allergens.splice(i,1):S.allergens.push(k);t.setAttribute("aria-pressed",i<0);save();checkBadges();paintAlerts();paintFeed()}
+  if(t.dataset.rm){S.pantry.splice(+t.dataset.rm,1);save();openProfile();paintAlerts();paintFeed()}
+  if(t.dataset.wipe&&confirm("Biztosan törli a pontjait, jelvényeit és a profilját?")){try{localStorage.removeItem(KEY)}catch(x){};location.reload()}});
+$("#dlg").addEventListener("keydown",e=>{if(e.target.id==="pPantry"&&e.key==="Enter"){e.preventDefault();const v=e.target.value.trim();
+  if(v.length>=3&&!S.pantry.some(p=>norm(p)===norm(v))&&S.pantry.length<30){S.pantry.push(v);award(5,"kamra");save();openProfile();$("#pPantry").focus();paintAlerts();paintFeed()}}});
+$("#dlg").addEventListener("change",e=>{if(e.target.id==="pCity"){S.city=e.target.value.trim();save();checkBadges();paintAlerts();paintFeed()}});
+$("#dlg").addEventListener("close",paintMe);
+$("#meBtn").onclick=openProfile;
+
+/* ---------- események ---------- */
+let searchTimer;
+$("#q").addEventListener("input",e=>{V.pin=null;V.q=e.target.value;V.limit=20;paintFeed();clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{daily();if(V.q.trim().length>=3&&S.d.s<5){S.d.s++;S.checks++;award(3,"ellenőrzés")}},1400)});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")listTop()});
+$("#try").addEventListener("click",e=>{const t=e.target.dataset.try;if(t){$("#q").value=t;V.q=t;V.pin=null;V.limit=20;paintFeed();listTop()}});
+$$(".seg button").forEach(b=>b.onclick=()=>{V.pin=null;V.kind=b.dataset.k;V.limit=20;syncSeg();paintFeed()});
+$("#filters").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;V.pin=null;
+  if(t.dataset.w)V.when=t.dataset.w;if(t.dataset.sev)V.sev=V.sev?0:3;if(t.dataset.mine)V.mine=!V.mine;if(t.dataset.rad)V.radius=+t.dataset.rad;
+  if("haz" in t.dataset)V.haz=t.dataset.haz;if("sec" in t.dataset)V.sec=t.dataset.sec;if(t.dataset.near==="off")V.near=null;V.limit=20;paintFilters();paintFeed()});
+$("#alerts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.mineGo){V.mine=true;V.kind="all";V.when="all";V.pin=null;syncSeg();paintFilters();paintFeed();listTop()}
+  if(b.dataset.profile)openProfile()});
+$("#nearBtn").onclick=()=>{
+  if(!navigator.geolocation){toast("A böngésző nem támogatja a helymeghatározást");return}
+  toast("Helymeghatározás folyamatban (a pozíció nem hagyja el az eszközt)");
+  navigator.geolocation.getCurrentPosition(p=>{V.near={lat:p.coords.latitude,lon:p.coords.longitude};V.kind="v";V.mine=false;V.pin=null;V.radius=5;V.limit=20;syncSeg();
+    if(!S.near){S.near=1;award(10,"környék-ellenőrzés")}paintFilters();paintFeed();listTop()},()=>toast("A helymeghatározás nem sikerült; engedélyezze a böngészőben"),{timeout:10000,maximumAge:600000})};
+function gotoCard(k){
+  const x=byKey[k];if(!x)return;V.q="";V.kind="all";V.when="all";V.sev=0;V.mine=false;V.haz="";V.sec="";V.near=null;V.limit=20;$("#q").value="";syncSeg();
+  if(x.kind==="r"){V.pin=null;paintFilters();paintFeed();openDetail(k);return}
+  V.pin=k;paintFilters();paintFeed();
+  const el=document.getElementById(k);if(el){el.scrollIntoView({block:"start",behavior:"instant"});el.classList.add("flash");toggleMore(el,true)}}
+function toggleMore(c,force){
+  const body=$(".cbody",c),hd=$(".hd",c),open=force!=null?force:body.hidden;body.hidden=!open;hd.setAttribute("aria-expanded",open);c.classList.toggle("open",open);
+  $(".chev em",hd).textContent=open?"Összecsukás":"Részletek";
+  if(open)noteOpen(c.id)}
+$("#lb").addEventListener("click",()=>$("#lb").close());
+$("#feed").addEventListener("click",async e=>{
+  const o=e.target.closest("[data-open]");if(o){openDetail(o.dataset.open);return}
+  const z=e.target.closest("[data-zoom]");if(z&&z.closest(".card.open")){$("#lbImg").src=z.dataset.zoom;$("#lb").showModal();return}
+  const g=e.target.closest("[data-goto]");if(g){e.preventDefault();gotoCard(g.dataset.goto);return}
+  const hd=e.target.closest(".hd");if(hd&&!e.target.closest("a")){toggleMore(hd.closest(".card"));return}
+  const sb=e.target.closest("[data-share]");if(sb)doShare(sb.dataset.share)});
+$("#dd").addEventListener("click",e=>{
+  const t=e.target;
+  if(t===$("#dd")||t.closest("[data-close]")){$("#dd").close();return}
+  const z=t.closest("[data-zoom]");if(z){$("#lbImg").src=z.dataset.zoom;$("#lb").showModal();return}
+  const sb=t.closest("[data-share]");if(sb)doShare(sb.dataset.share)});
+$("#dd").addEventListener("close",()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+$("#feed").addEventListener("keydown",e=>{const hd=e.target.closest&&e.target.closest(".hd");if(hd&&e.target===hd&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleMore(hd.closest(".card"))}});
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(byKey[k])gotoCard(k)});
+
+/* ---------- indulás ---------- */
+const HD=(()=>{const m=new Map();(DATA.hazdb||[]).forEach(h=>{const k=h.t.slice(0,160),e=m.get(k)||{names:[],cat:h.c,t:h.t,u:h.u,terms:[]};e.names.push(h.n);
+  [h.n.replace(/\(.*?\)/g,""),...(h.n.match(/\(([^)]+)\)/g)||[]).map(z=>z.slice(1,-1))].forEach(z=>{z=norm(z).replace(/\bspp\.?/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();if(z.length>=5)e.terms.push(z)});m.set(k,e)});return [...m.values()]})();
+const firstSent=(t,n)=>{const s=t.replace(/\n/g," ");if(s.length<=n)return s;const c=s.slice(0,n),i=c.lastIndexOf(". ");return i>80?c.slice(0,i+1):c.replace(/\s+\S*$/,"")+"…"};
+const hit=(t,z)=>{let i=-1;const last=z.split(" ").pop().length;while((i=t.indexOf(z,i+1))>=0){const pre=i===0||/[^a-z0-9]/.test(t[i-1]),post=t[i+z.length],ok=post===undefined||/[^a-z0-9]/.test(post)||last>=5;if(pre&&ok)return true}return false};
+const hazFor=x=>{const t=norm((x.problem||"")+" "+(x.title||"")).replace(/[^a-z0-9]+/g," ");return HD.filter(e=>e.terms.some(z=>hit(t,z))).slice(0,2)};
+const RES=Object.values((DATA.residues||{items:{}}).items).filter(x=>!x.missing).sort((a,b)=>b.date.localeCompare(a.date)),RESV={n:8};
+const nf=v=>String(v).replace(".",",");
+function paintRes(){
+  const sec=$("#szermaradek");if(!RES.length){sec.hidden=true;return}sec.hidden=false;
+  const rows=RES.slice(0,RESV.n).map(x=>{
+    const ratio=x.limit?x.measured/x.limit:0,sev=ratio>=10?3:ratio>=3?2:1,w=Math.min(100,ratio?Math.round(100*Math.log10(1+ratio)/Math.log10(1+30)):0),lim=x.limit?Math.min(100,Math.round(100*Math.log10(2)/Math.log10(31))):0;
+    const who=x.company?esc(x.company)+(x.city?`, ${esc(x.city)}`:""):"Forgalmazó: magánszemély vagy egyéni termelő (nem jelenítjük meg)";
+    return`<article class="rr s${sev}"><span class="rb"></span><div class="rc"><div class="rm"><span class="sev s${sev}">${ic(SEVI[sev])}${{3:"Nagy túllépés",2:"Jelentős túllépés",1:"Enyhébb túllépés"}[sev]}</span><span>${fmt(x.date)} (${ageLabel(age(x.date))})</span><span>Származás: ${esc(x.origin)}</span></div>
+      <div class="rt">${esc(x.product.charAt(0).toUpperCase()+x.product.slice(1))}: ${esc(x.substance)}</div>
+      <div class="rs">Mért érték ${nf(x.measured)} mg/kg, a határérték ${nf(x.limit)} mg/kg${ratio>=1.5?` (${nf(Math.round(ratio*10)/10)}-szeres)`:""}.</div>
+      <div class="bar" role="img" aria-label="Mért érték a határértékhez képest"><i style="width:${w}%"></i><b style="left:${lim}%"></b></div>
+      <div class="rs">${who}</div></div></article>`}).join("");
+  $("#resList").innerHTML=rows+(RES.length>RESV.n?`<button class="btn moreBtn" id="moreRes">További tételek megjelenítése (${RES.length-RESV.n} van hátra)</button>`:"");
+}
+document.addEventListener("click",e=>{if(e.target.closest("#moreRes")){RESV.n+=12;paintRes()}});
+visit();daily();paintMe();paintTry();paintMap();paintCharts();paintRes();paintAll();
+if(byKey[location.hash.slice(1)])setTimeout(()=>gotoCard(location.hash.slice(1)),350);
+</script></body></html>
