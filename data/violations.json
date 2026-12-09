@@ -16099,7 +16099,11 @@
     "matches": [],
     "confidence": "none",
     "osm": [],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16142,7 +16146,11 @@
     "matches": [],
     "confidence": "none",
     "osm": [],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16187,7 +16195,12 @@
     "matches": [
      {
       "name": "Gombás étterem",
-      "kind": "étterem"
+      "kind": "étterem",
+      "sources": [
+       "osm",
+       "osm-név"
+      ],
+      "url": ""
      }
     ],
     "confidence": "name",
@@ -16205,6 +16218,10 @@
       "src": "osm-név",
       "url": ""
      }
+    ],
+    "sources_checked": [
+     "osm",
+     "osm-név"
     ]
    },
    "venue_v": 2,
@@ -16250,27 +16267,51 @@
     "matches": [
      {
       "name": "Auchan Korzó Soroksár",
-      "kind": "bevásárlóközpont"
+      "kind": "bevásárlóközpont",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      },
      {
       "name": "Auchan",
-      "kind": "szupermarket"
+      "kind": "szupermarket",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      },
      {
       "name": "KFC",
-      "kind": "gyorsétterem"
+      "kind": "gyorsétterem",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      },
      {
       "name": "Ázsia Konyha",
-      "kind": "gyorsétterem"
+      "kind": "gyorsétterem",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      },
      {
       "name": "Csibefaló",
-      "kind": "étterem"
+      "kind": "étterem",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      },
      {
       "name": "Coffee Arabica",
-      "kind": "kávézó"
+      "kind": "kávézó",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      }
     ],
     "confidence": "multiple",
@@ -16306,7 +16347,11 @@
       "src": "osm"
      }
     ],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16351,10 +16396,14 @@
     "matches": [
      {
       "name": "MukiCuki",
-      "kind": "cukrászda"
+      "kind": "cukrászda",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      }
     ],
-    "confidence": "multiple",
+    "confidence": "single",
     "osm": [
      {
       "name": "MukiCuki",
@@ -16362,7 +16411,11 @@
       "src": "osm"
      }
     ],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16405,7 +16458,12 @@
     "matches": [
      {
       "name": "Sommer cukrászda",
-      "kind": "cukrászda"
+      "kind": "cukrászda",
+      "sources": [
+       "osm",
+       "osm-név"
+      ],
+      "url": ""
      }
     ],
     "confidence": "name",
@@ -16423,6 +16481,10 @@
       "src": "osm-név",
       "url": ""
      }
+    ],
+    "sources_checked": [
+     "osm",
+     "osm-név"
     ]
    },
    "venue_v": 2,
@@ -16469,7 +16531,11 @@
     "matches": [],
     "confidence": "none",
     "osm": [],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16516,7 +16582,11 @@
     "matches": [],
     "confidence": "none",
     "osm": [],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16562,7 +16632,11 @@
     "matches": [],
     "confidence": "none",
     "osm": [],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16605,7 +16679,12 @@
     "matches": [
      {
       "name": "Náncsi Néni Vendéglője",
-      "kind": "étterem"
+      "kind": "étterem",
+      "sources": [
+       "osm",
+       "osm-név"
+      ],
+      "url": ""
      }
     ],
     "confidence": "name",
@@ -16623,6 +16702,10 @@
       "src": "osm-név",
       "url": ""
      }
+    ],
+    "sources_checked": [
+     "osm",
+     "osm-név"
     ]
    },
    "venue_v": 2,
@@ -16704,7 +16787,11 @@
     "matches": [
      {
       "name": "Amico pizzéria",
-      "kind": "gyorsétterem"
+      "kind": "gyorsétterem",
+      "sources": [
+       "osm"
+      ],
+      "url": ""
      }
     ],
     "confidence": "single",
@@ -16715,7 +16802,11 @@
       "src": "osm"
      }
     ],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -16763,7 +16854,11 @@
     "matches": [],
     "confidence": "none",
     "osm": [],
-    "osm_name": []
+    "osm_name": [],
+    "sources_checked": [
+     "osm",
+     "osm-név"
+    ]
    },
    "venue_v": 2,
    "web": [],
@@ -17135,6 +17230,15 @@
     "2874858469",
     "2874858434"
    ],
+   "updated": [],
+   "removed": [],
+   "first_run": false,
+   "geo_failed": 0
+  },
+  {
+   "at": "2026-12-09T14:52:02",
+   "total": 266,
+   "new": [],
    "updated": [],
    "removed": [],
    "first_run": false,
