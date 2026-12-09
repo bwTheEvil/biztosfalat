@@ -1,4 +1,4 @@
-# NÉBIH figyelő
+BiztosFalat
 
 Naponta letölti a NÉBIH **termékvisszahívásait** és **jogsértéseit**, kiemeli, ami új vagy frissült,
 és egy kereshető egyoldalas weboldalt (`docs/index.html`) készít belőle.
