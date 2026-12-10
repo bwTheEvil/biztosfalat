@@ -61,6 +61,7 @@ def build():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     build_glossary(tpl)
+    (OUT.parent / "theme.js").write_text((HERE / "theme.js").read_text(encoding="utf-8"), encoding="utf-8")
     (OUT.parent / ".nojekyll").write_text("", encoding="utf-8")
     (OUT.parent / "CNAME").write_text("biztosfalat.hu\n", encoding="utf-8")   # GitHub Pages egyéni domain
     return OUT

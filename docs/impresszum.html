@@ -3,12 +3,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Impresszum – biztosfalat.hu</title>
 <meta name="description" content="A biztosfalat.hu üzemeltetőjének adatai, az adatforrások és az adatkezelés rövid ismertetése.">
+<script src="theme.js"></script>
 <style>
 
 :root{--bg:#f2f4f7;--card:#fff;--ink:#14202e;--mute:#586577;--line:#dbe0e8;--navy:#0e2339;--navy2:#173553;--link:#1b5e9b;
 --red:#b3261e;--redbg:#fbecea;--amb:#9a5b00;--ambbg:#fdf1dc;--yel:#766700;--yelbg:#f6f1cf;--grn:#1d6f48;--grnbg:#e3f2e9;--shadow:0 1px 2px rgba(15,30,50,.05),0 4px 16px rgba(15,30,50,.05);
 --serif:Georgia,"Times New Roman",serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0c121a;--card:#141c26;--ink:#e7ecf2;--mute:#97a3b3;--line:#263140;--navy:#08121e;--navy2:#0f2338;--link:#7db4ea;
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c121a;--card:#141c26;--ink:#e7ecf2;--mute:#97a3b3;--line:#263140;--navy:#08121e;--navy2:#0f2338;--link:#7db4ea;
+--red:#ff8f86;--redbg:#341a1b;--amb:#f0b45f;--ambbg:#32250f;--yel:#e0cf6e;--yelbg:#2b270f;--grn:#6fd09b;--grnbg:#13271d;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c121a;--card:#141c26;--ink:#e7ecf2;--mute:#97a3b3;--line:#263140;--navy:#08121e;--navy2:#0f2338;--link:#7db4ea;
 --red:#ff8f86;--redbg:#341a1b;--amb:#f0b45f;--ambbg:#32250f;--yel:#e0cf6e;--yelbg:#2b270f;--grn:#6fd09b;--grnbg:#13271d;--shadow:none}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -28,6 +32,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
 .tnav{margin-left:auto}.tnav a{color:#e9eef5;text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:9px;border:1px solid transparent}.tnav a:hover{border-color:#2b4663;background:#173553}
 @media(max-width:640px){.brand small{display:none}.tnav a{padding:7px 8px;font-size:12.5px}}
 .own{margin-top:14px;padding-top:12px;border-top:1px solid #1f3650;color:#cfe0f3;font-size:13px}
+.thm{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #2b4663;background:transparent;color:#e9eef5;border-radius:10px}.thm:hover{background:#173553}.thm .ic{width:18px;height:18px}
 /* hős */
 .hero{background:linear-gradient(180deg,var(--navy) 0,var(--navy2) 100%);color:#e9eef5;padding:34px 0 44px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
@@ -82,7 +87,8 @@ section.sec{padding:30px 0 6px}
 .hb{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;border:0;background:none;text-align:left;padding:2px 0;width:100%}
 .hb .t{height:12px;border-radius:3px;background:var(--bg);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--navy2);border-radius:3px}
 .hb:hover .t i{background:var(--link)}.hb .c{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
-@media(prefers-color-scheme:dark){.hb .t i{background:#3b6f9f}}
+:root[data-theme="dark"] .hb .t i{background:#3b6f9f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hb .t i{background:#3b6f9f}}
 @media(max-width:520px){.hb{grid-template-columns:110px 1fr 30px}}
 .lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}.lg span{display:inline-flex;align-items:center;gap:5px}
 /* lista */
@@ -207,11 +213,14 @@ footer{margin-top:34px;background:var(--navy);color:#a9bbd0;font-size:12.5px;pad
 <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
 <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
 </defs></svg>
 <div class="bar"><div class="wrap">
   <a class="brand" href="index.html"><span class="mk"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg></span><span><b>biztosfalat.hu</b><small>hatósági élelmiszerbiztonsági adatok, naponta frissítve</small></span></a>
   <nav class="tnav"><a href="index.html">Vissza a közlésekhez</a></nav>
+  <button class="thm" id="themeBtn" type="button"></button>
 </div></div>
 <div class="wrap">
   <div class="pghead"><h1>Impresszum</h1></div>
@@ -228,7 +237,7 @@ footer{margin-top:34px;background:var(--navy);color:#a9bbd0;font-size:12.5px;pad
     <p>Az oldal a Nemzeti Élelmiszerlánc-biztonsági Hivatal (NÉBIH) nyilvános közléseit gyűjti össze: a <a href="https://portal.nebih.gov.hu/termekvisszahivas" target="_blank" rel="noopener">termékvisszahívásokat</a>, az <a href="https://portal.nebih.gov.hu/jogsertesek" target="_blank" rel="noopener">élelmiszer-jogsértéseket</a>, a <a href="https://portal.nebih.gov.hu/kifogasolt-novenyvedoszer-maradek-jogsertesek" target="_blank" rel="noopener">szermaradék-közléseket</a> és a <a href="https://portal.nebih.gov.hu/veszelyzona" target="_blank" rel="noopener">Veszélyzóna</a> ismeretanyagát. Ez az oldal nem a NÉBIH oldala, és nem hivatalos közlés; a hivatalos közlés az irányadó.</p>
     <p>A hatóság a jogsértőt jogi személyként nevezi meg. Az „azonosított hely” megjelölés automatikus következtetés a közölt címből, az OpenStreetMap (© OpenStreetMap-közreműködők), a Google Térkép és nyilvános webes keresések alapján, ezért tévedhet. Egy ellenőrzés egy adott időpont állapotát rögzíti. A találat hiánya nem garancia a megfelelőségre. A cégek vezetőinek magánszemély-adatait nem közöljük, a magánszemély termelők adatait nem jelenítjük meg.</p>
     <h2>Adatkezelés</h2>
-    <p>Az oldal nem használ sütiket, és nem tartalmaz követő- vagy hirdetési szkripteket. A profil, a pontok és a kamra adatai kizárólag a látogató böngészőjében tárolódnak, a böngésző helyi tárolójában, és nem kerülnek át hozzánk. A „Közelemben” funkció a böngésző helymeghatározását csak a látogató engedélyével használja, az adatot az oldal nem küldi el sehová.</p>
+    <p>Az oldal nem használ sütiket, és nem tartalmaz követő- vagy hirdetési szkripteket. A profil, a pontok, a kamra adatai és a választott téma kizárólag a látogató böngészőjében tárolódnak, a böngésző helyi tárolójában, és nem kerülnek át hozzánk. A „Közelemben” funkció a böngésző helymeghatározását csak a látogató engedélyével használja, az adatot az oldal nem küldi el sehová.</p>
     <p>Az oldal a GitHub Pages szolgáltatáson fut. A tárhelyszolgáltató (GitHub, Inc.) a kiszolgálás során technikai naplóadatokat, például IP-címet kezelhet. A Synesys Kft. adatkezelési tájékoztatója: <a href="https://synesys.hu/privacy.html" target="_blank" rel="noopener">synesys.hu/privacy.html</a>.</p>
     <h2>Hibabejelentés</h2>
     <p>Ha egy közlés vagy egy azonosított hely tévesnek tűnik, vagy egy adat kezelését kifogásolja, kérjük, írjon az <a href="mailto:info@synesys.hu">info@synesys.hu</a> címre, és megvizsgáljuk.</p>
@@ -239,6 +248,6 @@ footer{margin-top:34px;background:var(--navy);color:#a9bbd0;font-size:12.5px;pad
   <div class="own">Üzemeltető: <a href="https://synesys.hu" target="_blank" rel="noopener">Synesys Kft.</a> · <a href="impresszum.html">Impresszum</a></div>
 </div></footer>
 <script>
-const DATA={"generated": "2026-12-10T18:41:46"};
+const DATA={"generated": "2026-12-10T18:46:32"};
 const g=new Date(DATA.generated);document.getElementById("last").textContent=isNaN(g)?"":g.toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric"});
 </script></body></html>
