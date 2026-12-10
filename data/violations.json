@@ -16096,13 +16096,24 @@
     "query": "Andrássy út 1, Budapest, 1061",
     "lat": "47.4994661",
     "lon": "19.0552993",
-    "matches": [],
-    "confidence": "none",
+    "matches": [
+     {
+      "name": "Fitzkey Chimney Cake",
+      "kind": "Pékség",
+      "sources": [
+       "gmaps"
+      ],
+      "url": "https://www.google.com/maps/search/?api=1&query=Fitzkey%20Chimney%20Cake&query_place_id=ChIJxUiYL73dQUcROfrSsa1wEPk"
+     }
+    ],
+    "confidence": "name",
     "osm": [],
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
@@ -16149,11 +16160,49 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "FECSKE 3 GASZTRO Kft.",
+     "url": "https://creditonline.hu/hu/fecske-3-gasztro-kft/19095239479",
+     "snippet": "FECSKE 3 GASZTRO Kft. székhelye 8500 Pápa, Fecske utca 3., cégjegyzékszáma 19-09-523947, alapítási éve 2023, főtevékenysége „Szerződéses étkeztetés és egyéb ...",
+     "addr": false,
+     "domain": "creditonline.hu"
+    },
+    {
+     "title": "G&P GASZTRO Kft. – céginformáció, adószám, székhely",
+     "url": "https://creditonline.hu/hu/gp-gasztro-kft/15090885132",
+     "snippet": "Teljes név. G&P GASZTRO Korlátolt Felelősségű Társaság · Cégjegyzékszám. 15-09-088513 · Adószám. 29206298-2-15 · Alapítás éve. 2021 · Főtevékenység. 5611 - Éttermi ...",
+     "addr": false,
+     "domain": "creditonline.hu"
+    },
+    {
+     "title": "Piros Gasztro Kft.",
+     "url": "https://ceginfo.hu/ceg-adatlap/piros-gasztro-kft-0109419384.html",
+     "snippet": "Piros Gasztro Kft.2023. 1134 Budapest, Lőportár utca 20. B. ép. 1. em. 19. ajtó. Adószám: 32347034-2-41 Cégjegyzékszám: 01 09 419384. Nyomtatás Figyelés.",
+     "addr": false,
+     "domain": "ceginfo.hu"
+    },
+    {
+     "title": "Gasztro Építő Kft. – company information",
+     "url": "https://creditonline.hu/en/gasztro-epito-kft/0109439029a",
+     "snippet": "Gasztro Építő Kft. is registered at 1083 Budapest, Tömő utca 40-46., company registration number 01-09-439029, founded in 2024, main activity “Wholesale of ...",
+     "addr": false,
+     "domain": "creditonline.hu"
+    },
+    {
+     "title": "THE NEW GASZTRO Kft.",
+     "url": "https://www.companywall.hu/v%C3%A1llalat/the-new-gasztro-kft/MMCBJdlq",
+     "snippet": "Korlátolt felelősségű társaság THE NEW GASZTRO Kft. amely a Veres Pálné utca 9. Fsz. 4. ajtó, 1053, Budapest, Magyarország címen van bejegyezve, és 1991.",
+     "addr": false,
+     "domain": "companywall.hu"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=FH%20Gasztro%20Kft.%20Terel%C5%91%20u.%201-17%2C%201211%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16198,9 +16247,11 @@
       "kind": "étterem",
       "sources": [
        "osm",
-       "osm-név"
+       "osm-név",
+       "gmaps",
+       "web"
       ],
-      "url": ""
+      "url": "https://www.google.com/maps/search/?api=1&query=Gomb%C3%A1s%20%C3%89tterem&query_place_id=ChIJPYY-LUDCQUcRkQdZWHvDyTA"
      }
     ],
     "confidence": "name",
@@ -16221,11 +16272,49 @@
     ],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "Gombás Étterem | Budapest",
+     "url": "https://www.facebook.com/gombasetterem/?locale=hu_HU",
+     "snippet": "... 70 585 6868 Gombás Étterem 1181 Budapest, Dobozi utca 70. Idén ne csak lezárják az évet – ünnepeljék is meg! #GombásÉtterem #CégesKarácsony ...",
+     "addr": true,
+     "domain": "facebook.com"
+    },
+    {
+     "title": "Gombás Étterem",
+     "url": "https://gombasetterem.hu/",
+     "snippet": "GOMBÁS ÉTTEREM 1181 Budapest, Dobozi u. 70. Asztalfoglalás: +36 30 14 31 555. Rendezvényinformáció: Ifj. Gombás András mobil: +36 70 585 6868 (hívható minden ...",
+     "addr": true,
+     "domain": "gombasetterem.hu"
+    },
+    {
+     "title": "Étlap",
+     "url": "https://www.gombasetterem.hu/menue/etelek",
+     "snippet": "1181 Budapest, Dobozi u. 70. Asztalfoglalás: +36 30 14 31 555. Rendezvényinformáció: Ifj. Gombás András mobil: +36 70 585 6868 (hívható minden nap 10:00h-tól ...",
+     "addr": true,
+     "domain": "gombasetterem.hu"
+    },
+    {
+     "title": "Kapcsolat",
+     "url": "https://gombasetterem.hu/kapcsolat",
+     "snippet": "1181 Budapest, Dobozi u. 70. Telefonszámaink: Asztalfoglalás: +36 30 14 31 555. Rendezvényinformáció: +36 70 585 6868 - Ifj. Gombás András Tulajdonos: +36 30 ...",
+     "addr": true,
+     "domain": "gombasetterem.hu"
+    },
+    {
+     "title": "Itallap",
+     "url": "https://gombasetterem.hu/menue/italok",
+     "snippet": "1181 Budapest, Dobozi u. 70. Asztalfoglalás: +36 30 14 31 555. Rendezvényinformáció: Ifj. Gombás András mobil: +36 70 585 6868 (hívható minden nap 10:00h-tól ...",
+     "addr": true,
+     "domain": "gombasetterem.hu"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=%E2%80%9EGomb%C3%A1s%E2%80%9D%20%C3%89tterem%20Kft.%20Dobozi%20u.%2070%2C%201181%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16350,11 +16439,21 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "Nemzetközi konyha | Auchan I Soroksár",
+     "url": "https://wolt.com/hu/hun/budapest/venue/auchan-soroksar/items/nemzetkozi-konyha-7?srsltid=AY6E960M-Ik0ZIiomnjX-RYPHUwFkvzfDHrNNi3imeqpsAXOLpd7K0G4",
+     "snippet": "Bevásárló utca 2. 1239 Budapest. Megnézem a térképen. Kiszállítási idő. hétfő, 09:00–19:00. kedd, 09:00–19:00. szerda, 09:00–19:00. csütörtök, 09:00–19:00.",
+     "addr": true,
+     "domain": "wolt.com"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=AKYIL%20FOOD%20Kft.%20Bev%C3%A1s%C3%A1rl%C3%B3%20u.%202%2C%201239%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16395,15 +16494,23 @@
     "lon": "19.0695065",
     "matches": [
      {
-      "name": "MukiCuki",
-      "kind": "cukrászda",
+      "name": "Muki Cukrászda",
+      "kind": "Cukrászda",
       "sources": [
-       "osm"
+       "gmaps"
       ],
-      "url": ""
+      "url": "https://www.google.com/maps/search/?api=1&query=Muki%20Cukr%C3%A1szda&query_place_id=ChIJzSIc2l3cQUcRTh8UmGhjqY0"
+     },
+     {
+      "name": "Miszter Muki Cukrászda",
+      "kind": "",
+      "sources": [
+       "web"
+      ],
+      "url": "https://www.facebook.com/185979861449114"
      }
     ],
-    "confidence": "single",
+    "confidence": "name",
     "osm": [
      {
       "name": "MukiCuki",
@@ -16414,11 +16521,49 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "Miszter Muki Cukrászda - Home",
+     "url": "https://www.facebook.com/185979861449114",
+     "snippet": "Miszter Muki Cukrászda, Budapest, Hungary. 6 followers · 3 were here. Local business. ... 3 people checked in here. Somogyi Béla u. 17, Budapest, Hungary.",
+     "addr": true,
+     "domain": "facebook.com"
+    },
+    {
+     "title": "Kapcsolat - Kreatív Torta",
+     "url": "https://kreativtorta.hu/kapcsolat/",
+     "snippet": "„Miszter Muki” Bt. 1085 Budapest, Somogyi Béla út 17. Adószám: 28273783-2-42. ———-. Tegye fel kérdéseit, írja le elképzeléseit, ötleteit e-mailen! Adja meg ...",
+     "addr": true,
+     "domain": "kreativtorta.hu"
+    },
+    {
+     "title": "\"Miszter Muki\" Bt.",
+     "url": "https://www.companywall.hu/v%C3%A1llalat/miszter-muki-bt/MMIbkjQY",
+     "snippet": "\"Miszter Muki\" Bt. Somogyi Béla út 17., 1085, Budapest, Magyarország. Aktív. Adószám 28273783-1-42. Cégjegyzékszám 01-06-119082. Alapítás dátuma 1992. 12. 21.",
+     "addr": true,
+     "domain": "companywall.hu"
+    },
+    {
+     "title": "Miszter Muki Bt.",
+     "url": "https://www.ceginformacio.hu/cr9310523558",
+     "snippet": "Céginformációk ; 1085 Budapest, Somogyi Béla út 17. · http://www.mukicuki.hu · 4724.25 Kenyér-, pékáru-, édesség-kiskereskedelem · 1992.08.31 · 18 720 000 HUF.",
+     "addr": true,
+     "domain": "ceginformacio.hu"
+    },
+    {
+     "title": "Térkép - Miszter Muki Cukrászda - 1085 BUDAPEST ...",
+     "url": "http://www.fesztivalnaptar.hu/terkep/I201721",
+     "snippet": "Cím: 1085 BUDAPEST (VIII. kerület), Somogyi Béla u. 17. Email: info@mukicuki.hu. Web: www.mukicuki.hu/ Tel: (1) 318-8315, (20) 967-8119. Egyéb információ: ...",
+     "addr": true,
+     "domain": "fesztivalnaptar.hu"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=%E2%80%9EMiszter%20Muki%E2%80%9D%20Bt.%20Somogyi%20B%C3%A9la%20u.%2017%2C%201085%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16461,9 +16606,10 @@
       "kind": "cukrászda",
       "sources": [
        "osm",
-       "osm-név"
+       "osm-név",
+       "web"
       ],
-      "url": ""
+      "url": "https://www.facebook.com/sommercukraszda/?locale=hu_HU"
      }
     ],
     "confidence": "name",
@@ -16484,11 +16630,35 @@
     ],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "List of all Cukraszda in Budapest (Kozep-Magyarorszag)",
+     "url": "https://d7leadfinder.com/app/view-leads/46385090/",
+     "snippet": "Sommer Cukrászda, 363092xxxx6, rendelda0413f99102da.hu. Register to View. 31, 4.3 ... Jam Cukraszda, 06135xxxx8. Gondola Cukraszda, 06120xxxx5. Daubner ...",
+     "addr": false,
+     "domain": "d7leadfinder.com"
+    },
+    {
+     "title": "Sommer Cukrászda | Budapest",
+     "url": "https://www.facebook.com/sommercukraszda/?locale=hu_HU",
+     "snippet": "Cukrászdáink: 1068 Budapest, Lövölde tér 5. 1136 Budapest, Hollán Ernő utca 41. Fagylaltozó · $$.",
+     "addr": true,
+     "domain": "facebook.com"
+    },
+    {
+     "title": "Sommer Cukrászda (@sommercukraszda) - About",
+     "url": "https://www.facebook.com/sommercukraszda/about/",
+     "snippet": "Sommer Cukrászda. Cukrászdáink: 1068 Budapest, Lövölde tér 5. 1136 Budapest, Hollán Ernő utca 41. Ice Cream Shop · $$.",
+     "addr": true,
+     "domain": "facebook.com"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=Sommer%20Cukr%C3%A1szda%20Kft.%20L%C3%B6v%C3%B6lde%20t%C3%A9r%205%2C%201063%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16528,13 +16698,24 @@
     "query": "Tűzoltó u. 78-80, Budapest, 1094",
     "lat": "47.4795967",
     "lon": "19.0816106",
-    "matches": [],
-    "confidence": "none",
+    "matches": [
+     {
+      "name": "Sani-Prevent Mozgásszervi Központ Budapest",
+      "kind": "Vitamin- és étrendkiegészítő-bolt",
+      "sources": [
+       "gmaps"
+      ],
+      "url": "https://www.google.com/maps/search/?api=1&query=Sani-Prevent%20Mozg%C3%A1sszervi%20K%C3%B6zpont%20Budapest&query_place_id=ChIJo6YsT_vcQUcRCZlQwG2R_ic"
+     }
+    ],
+    "confidence": "single",
     "osm": [],
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
@@ -16585,11 +16766,49 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "Normafa Síház Étterem és Terasz",
+     "url": "https://www.facebook.com/normafasihaz/photos/1799155008886234/",
+     "snippet": "Ma indul a téli étlap, különleges Hütte menüvel a Normafa Síházban! · Van ötletünk, hogy mivel lehet feldobni ilyen időben egy hétköznapot Egy ...",
+     "addr": false,
+     "domain": "facebook.com"
+    },
+    {
+     "title": "Ínyenc étteremként nyílt újra a Normafa Síház",
+     "url": "https://turizmus.com/cikk/archiv/inyenc-etteremkent-nyilt-ujra-a-normafa-sihaz",
+     "snippet": "2023. okt. 5. — Az étterem a hátsó traktus felé egy új, faszerkezetes, zsindelyborítású erdei pavilonnal bővült, amely hatalmas, eltolható üvegablakain át ...",
+     "addr": false,
+     "domain": "turizmus.com"
+    },
+    {
+     "title": "normafa síház",
+     "url": "https://normafasihaz.hu/wp-content/uploads/2026/04/menu-normafasihaz-2026-4.pdf",
+     "snippet": "Üzemeltető cég: Síház Étterem Kft. | Asztalfoglalás: www.normafasihaz.hu. Nagyobb csoportos foglalás 8 fő fölött: foglalas@normafasihaz.hu. Rendezvény ...",
+     "addr": false,
+     "domain": "normafasihaz.hu"
+    },
+    {
+     "title": "ITALOK / DRINKS",
+     "url": "https://normafasihaz.hu/wp-content/uploads/2025/01/20250120-itallap-weblap-compressed.pdf",
+     "snippet": "2025. jan. 20. — Üzemeltető cég: Síház Étterem Kft. Asztalfoglalás: normafasihaz.hu. Nagyobb csoportos foglalás 8 fő fölött: info@normafasihaz.hu. Rendezvény ...",
+     "addr": false,
+     "domain": "normafasihaz.hu"
+    },
+    {
+     "title": "Normafa Síház Étterem és Terasz | Budapest",
+     "url": "https://www.facebook.com/normafasihaz/?locale=hu_HU",
+     "snippet": "Gyerekkori emlékek, új ízek - itt kezdődik a Normafa történet.⛰️ Asztalfoglalás: https://www.sevenrooms. com/explore/shzetteremkft/reservations/create/sea ...",
+     "addr": false,
+     "domain": "facebook.com"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=S%C3%ADh%C3%A1z%20%C3%89tterem%20Vend%C3%A9gl%C3%A1t%C3%B3%20Korl%C3%A1tolt%20Felel%C5%91ss%C3%A9g%C5%B1%20T%C3%A1rsas%C3%A1g%20M%C3%A9nesi%20%C3%BAt%206%2C%201118%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16635,7 +16854,9 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
@@ -16682,9 +16903,11 @@
       "kind": "étterem",
       "sources": [
        "osm",
-       "osm-név"
+       "osm-név",
+       "gmaps",
+       "web"
       ],
-      "url": ""
+      "url": "https://www.google.com/maps/search/?api=1&query=N%C3%A1ncsi%20N%C3%A9ni%20Vend%C3%A9gl%C5%91je&query_place_id=ChIJc2lwn7rYQUcR4AvNA7um9kY"
      }
     ],
     "confidence": "name",
@@ -16705,11 +16928,49 @@
     ],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
-   "web": [],
+   "web": [
+    {
+     "title": "Náncsi Néni Vendéglője",
+     "url": "https://nancsineni.hu/",
+     "snippet": "Cím: 1029 Budapest, Ördögárok utca 80.",
+     "addr": true,
+     "domain": "nancsineni.hu"
+    },
+    {
+     "title": "NÁNCSI NÉNI VENDÉGLŐJE Kft.1997",
+     "url": "https://ceginfo.hu/ceg-adatlap/nancsi-neni-vendegloje-kft-0109665934.html",
+     "snippet": "NÁNCSI NÉNI VENDÉGLŐJE Kft.1997. 1029 Budapest, Ördögárok utca 80. Adószám: 12311840-2-41 Cégjegyzékszám: 01 09 665934. Nyomtatás Figyelés. A cég működik.",
+     "addr": true,
+     "domain": "ceginfo.hu"
+    },
+    {
+     "title": "NÁNCSI NÉNI VENDÉGLŐJE Kft. céginfó, cégadatlap",
+     "url": "https://webshop.opten.hu/nancsi-neni-vendegloje-kft-e10307709.html",
+     "snippet": "NÁNCSI NÉNI VENDÉGLŐJE Kft. ... 1029 Budapest, Ördögárok utca 80. Térképen. Főtevékenység. 5611 Éttermi vendéglátás. Cégtörténet ». Alapítás éve*. 1997.",
+     "addr": true,
+     "domain": "webshop.opten.hu"
+    },
+    {
+     "title": "NÁNCSI NÉNI VENDÉGLŐJE Kft. Céginformáció - Cégadatok",
+     "url": "https://cegadatok.hu/nancsi-neni-vendegloje-kft/",
+     "snippet": "1998. júl. 2. — A NÁNCSI NÉNI VENDÉGLŐJE Kft. székhelye: 1029, Budapest, Ördögárok utca 80.. Mikor alapították a NÁNCSI NÉNI VENDÉGLŐJE Kft. céget? A NÁNCSI ...",
+     "addr": true,
+     "domain": "cegadatok.hu"
+    },
+    {
+     "title": "Driving directions to Náncsi Néni Vendéglője, 80 ...",
+     "url": "https://www.waze.com/live-map/directions/nancsi-neni-vendegloje-ordogarok-utca-80-budapest-ii.?to=place.w.12452315.124195475.1678853",
+     "snippet": "80 Ördögárok utca, Budapest II., Hungary. Open in Waze. +36-1-398-7127. Closed now. Sunday12:00 - 23:00. Monday12:00 - 23:00. Tuesday12:00 - 23:00.",
+     "addr": true,
+     "domain": "waze.com"
+    }
+   ],
    "map": "https://www.google.com/maps/search/?api=1&query=N%C3%81NCSI%20N%C3%89NI%20VEND%C3%89GL%C5%90JE%20Korl%C3%A1tolt%20Felel%C5%91ss%C3%A9g%C5%B1%20T%C3%A1rsas%C3%A1g%20%C3%96rd%C3%B6g%C3%A1rok%20u.%2080%2C%201029%20Budapest",
    "first_seen": "2026-12-09T13:55:02",
    "changed_at": "2026-12-09T13:55:02"
@@ -16805,7 +17066,9 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
@@ -16857,7 +17120,9 @@
     "osm_name": [],
     "sources_checked": [
      "osm",
-     "osm-név"
+     "osm-név",
+     "gmaps",
+     "web"
     ]
    },
    "venue_v": 2,
@@ -17246,6 +17511,15 @@
   },
   {
    "at": "2026-12-10T04:14:40",
+   "total": 266,
+   "new": [],
+   "updated": [],
+   "removed": [],
+   "first_run": false,
+   "geo_failed": 0
+  },
+  {
+   "at": "2026-12-10T17:38:33",
    "total": 266,
    "new": [],
    "updated": [],
