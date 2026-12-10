@@ -48,6 +48,7 @@ def build():
         "residues": load_json(residues.STATE, {"items": {}, "runs": []}),
         "hazdb": [{"n": x["name"], "c": x["cat"], "t": x["text"][:560], "u": x["url"]}
                   for x in load_json(veszelyzona.STATE, {"items": {}})["items"].values()],
+        "venue_images": load_json("venue_images.json", {}),   # kézzel gondozott képek/logók: {"hely neve (kisbetűs, ékezet nélkül)": {"src": "img/venues/x.png", "credit": "..."}}
         "sectors": violations.SECTOR_NAMES, "hazards": violations.HAZARD_NAMES, "actions": violations.ACTION_NAMES,
     }
     # a futásnaplóból csak az utolsó néhány kell az oldalra

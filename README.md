@@ -56,3 +56,15 @@ Komoly, magázó hangú, emoji nélküli felület, amely kérdésre válaszol (�
 - **Megosztható közlések**: `#r-<id>` / `#v-<id>` mélylink, a megosztott kártya legfelül jelenik meg.
 
 **Tudatos korlát:** a cégek vezetőinek (magánszemélyek) nevét nem gyűjtjük, és nem kötjük össze más vállalkozásokkal; ez adatvédelmi és jogi okokból nem része az oldalnak.
+
+## Helyek képei, logói
+
+Az „Ellenőrzött helyek” kártyáin alapból az üzlet nevének kezdőbetűje látszik. Kép vagy logó a `data/venue_images.json` fájlban adható meg, a fájlok a `docs/img/venues/` mappába kerülnek (csak olyan képet tegyen ide, amelynek felhasználására jogosult):
+
+```json
+{
+  "fitzkey chimney cake": {"src": "img/venues/fitzkey.png", "credit": "Fitzkey"}
+}
+```
+
+A kulcs a hely neve kisbetűvel, ékezetek és írásjelek nélkül (az azonosított hely neve, ennek hiányában a cégnév rövid alakja).

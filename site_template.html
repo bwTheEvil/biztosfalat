@@ -143,6 +143,9 @@ dl.facts dd{margin:0;overflow-wrap:anywhere}
 .tile .tm{display:flex;gap:4px 9px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--mute)}
 .tile .ttl{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tile .tsub{font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.vt .ti{height:104px}.tile.vt .ti img{max-height:90px}
+.tile .ti.mono{background:var(--bg);color:var(--mute);font-family:var(--serif);font-weight:700;font-size:52px;line-height:1}
+.tile .tdesc{font-size:12.5px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #dd{max-width:760px;overflow-x:hidden}#dd .dlg{overflow-wrap:anywhere}#dd .meta{padding-right:44px}
 .empty{text-align:center;padding:40px 10px;color:var(--mute)}.moreBtn{display:flex;margin:6px auto 0}
 /* dialog, toast */
@@ -373,41 +376,25 @@ function locBlock(x){
   return {addr:`${addr} · ${maplink}`,ident,fine:ms.length?"Automatikus következtetés nyilvános adatokból, nem hivatalos azonosítás.":"",
     web:web.length?web.map(w=>`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc((w.title||w.domain||"link").slice(0,50))}</a>`).join(" · "):""}}
 const picBtn=(u,t)=>`<button class="pic" type="button" data-zoom="${esc(u)}" aria-label="Termékkép nagyítása"><img src="${esc(u)}" alt="${esc(t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.pic').style.display='none'"></button>`;
-function card(x){
-  const a=age(x.date),tags=mineTags(x);
-  const meta=`<span class="sev s${x.sev}">${ic(SEVI[x.sev])}${SEVN[x.sev]}</span><span>${ic(x.kind==="r"?"box":"pin")} ${x.kind==="r"?"Termék":"Hely"}</span><span>${fmt(x.date)} (${ageLabel(a)})</span>`+
-    (isNew(x)?'<span class="tag new">Új</span>':"")+tags.map(t=>`<span class="tag mine">${esc(t)}</span>`).join("")+
-    (V.near&&x._d!=null?`<span>${x._d<1?Math.round(x._d*1000)+" m":x._d.toFixed(1).replace(".",",")+" km"}</span>`:"");
-  let head,facts,more,pics="",sum="";
-  if(x.kind==="r"){
-    const p=CATPLAIN[x.categories[0]||"other"];
-    head=`<h3>${esc(x.title)}</h3><p class="sub">${esc(x.categories.map(k=>CAT[k]).join(" · ")||CAT.other)}</p>`;
-    const imgs=x.images||[];
-    pics=imgs.length?`<div class="pics">${imgs.slice(0,3).map(u=>picBtn(u,x.title)).join("")}${imgs.length>3?`<span class="mute">+${imgs.length-3} további kép a részletek között</span>`:""}</div>`:"";
-    sum=imgs.length?"":`<p class="sum">${esc(x.problem)}</p>`;
-    const mk=(x.meta||{})["Márka"]||(x.meta||{})["Márkák"],mf=(x.meta||{})["Gyártó"],bm=[mk,mf].filter(Boolean);
-    const fw=(x.meta||{})["Forgalmazók"]||(x.meta||{})["Forgalmazó"];
-    facts=(bm.length?`<div><dt>Márka, gyártó</dt><dd>${bm.map(esc).join(" · ")}</dd></div>`:"")+(fw?`<div><dt>Hol kapható</dt><dd>${esc(fw)}</dd></div>`:"")+`<div><dt>A közlés oka</dt><dd>${esc(x.problem)}</dd></div><div><dt>Mit jelent</dt><dd>${p.what}</dd></div><div><dt>Mit tegyen</dt><dd>${p.do}</dd></div>`;
-    more=`${imgs.length>3?`<div class="pics">${imgs.slice(3).map(u=>picBtn(u,x.title)).join("")}</div>`:""}${(x.details_html||"").replace(/<img[^>]*>/g,"").replace(/<p>\s*<strong>\s*K[ée]p(?:ek)?\s+a\s+term[^<]*<\/strong>\s*<\/p>/gi,"")}`;
-  }else{
-    const vi=venueInfo(x),L=locBlock(x),main=vi.strong?vi.ms[0].name:shortName(x.name),desc=x.description||"";
-    const what=x.hazards.map(h=>HP[h]).filter(Boolean),acts=x.actions.map(k=>AP[k]).filter(Boolean);
-    sum=`<p class="sum">${esc((what[0]||desc.slice(0,160))+(what.length>1?` (+${what.length-1} további)`:""))}${acts.length?" "+esc(acts[0]):""}</p>`;
-    head=`<h3>${esc(main)}</h3><p class="sub">${vi.strong?`Cég: ${esc(x.name)} · `:""}${esc(DATA.sectors[x.sector]||"")}${x.activity?" · "+esc(x.activity):""}</p>`;
-    facts=`<div><dt>Cím</dt><dd>${L.addr}</dd></div><div><dt>Azonosított hely</dt><dd>${L.ident}${L.fine?`<div class="fine">${L.fine}</div>`:""}${L.web?`<div class="fine">Webes találat a címre: ${L.web}</div>`:""}</dd></div>`+
-      `<div><dt>Megállapítás</dt><dd>${what.length?what.join(" "):esc(desc.slice(0,220))}</dd></div>`+
-      (acts.length?`<div><dt>Intézkedés</dt><dd>${acts.join(" ")}${x.fine?` (${(+x.fine).toLocaleString("hu-HU")} Ft)`:""}</dd></div>`:"")+
-      (sameCo(x).length?`<div><dt>Ugyanez a cég</dt><dd>${sameCo(x).length} további közlés: ${sameCo(x).slice(0,4).map(y=>`<a href="#${y.key}" data-goto="${y.key}">${fmt(y.date)}${y.site?" ("+esc(y.site.city)+")":""}</a>`).join(", ")}${sameCo(x).length>4?" ...":""}<div class="fine">Cégnév egyezése alapján; a hatóság közlésében szereplő cégek között ismétlődő jogsértés.</div></dd></div>`:"")+
-      ((x.co_web||[]).length?`<div><dt>A cég termékei</dt><dd>${x.co_web.map(w=>`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a> <span class="mute">(${esc(w.domain)})</span>`).join("<br>")}<div class="fine">Nyilvános webes találatok a cégről (termékek, márkák, értékesítés); automatikus keresés, a pontosságot nem garantáljuk.</div></dd></div>`:"")+
-      `<div><dt>Értelmezés</dt><dd>Az ellenőrzés időpontjának állapotát rögzíti; a hely azóta javíthatott.</dd></div>`;
-    more=`${x.items?`<p><b>Érintett termékek:</b></p><div class="items">${esc(x.items)}</div>`:""}${desc?`<p>${esc(desc).replace(/\n/g,"<br>")}</p>`:""}`+
-      `${x.authority?`<p class="m">Megállapító hatóság: ${esc(x.authority)}</p>`:""}${(x.news_links||[]).map(l=>`<p><a href="${esc(l)}" target="_blank" rel="noopener">Kapcsolódó hír</a></p>`).join("")}`;
-  }
-  return `<article class="card s${x.sev}" id="${x.key}"><div class="rail"></div><div class="main">
-   <div class="hd" role="button" tabindex="0" aria-expanded="false" data-tg="1"><div class="meta">${meta}</div>${head}${pics}${sum}<span class="chev">${ic("down")}<em style="font-style:normal">Részletek</em></span></div>
-   <div class="cbody" hidden><dl class="facts">${facts}</dl><div class="more">${more}</div>
-    <div class="act"><button class="btn ghost" data-share="${x.key}">${ic("share")}Megosztás</button><a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${ic("ext")}A hivatalos közlés (NÉBIH)</a></div></div></div></article>`}
-
+const VIMG=DATA.venue_images||{};
+const vKey=t=>norm(t).replace(/[^a-z0-9]+/g," ").trim();
+const venueName=x=>{const vi=venueInfo(x);return vi.strong?vi.ms[0].name:shortName(x.name)};
+const venueImg=x=>{const vi=venueInfo(x);for(const n of [vi.strong?vi.ms[0].name:"",shortName(x.name),x.name]){const e=n&&VIMG[vKey(n)];if(e&&e.src)return e}return null};
+function venueParts(x){
+  const vi=venueInfo(x),L=locBlock(x),main=venueName(x),desc=x.description||"";
+  const what=x.hazards.map(h=>HP[h]).filter(Boolean),acts=x.actions.map(k=>AP[k]).filter(Boolean);
+  const sum=(what[0]||desc.slice(0,160))+(what.length>1?` (+${what.length-1} további)`:"")+(acts.length?" "+acts[0]:"");
+  const act=x.activity&&x.activity!=="-"?x.activity:"";
+  const sub=(vi.strong?`Cég: ${x.name} · `:"")+[DATA.sectors[x.sector]||"",act].filter(Boolean).join(" · ");
+  const facts=`<div><dt>Cím</dt><dd>${L.addr}</dd></div><div><dt>Azonosított hely</dt><dd>${L.ident}${L.fine?`<div class="fine">${L.fine}</div>`:""}${L.web?`<div class="fine">Webes találat a címre: ${L.web}</div>`:""}</dd></div>`+
+    `<div><dt>Megállapítás</dt><dd>${what.length?what.join(" "):esc(desc.slice(0,220))}</dd></div>`+
+    (acts.length?`<div><dt>Intézkedés</dt><dd>${acts.join(" ")}${x.fine?` (${(+x.fine).toLocaleString("hu-HU")} Ft)`:""}</dd></div>`:"")+
+    (sameCo(x).length?`<div><dt>Ugyanez a cég</dt><dd>${sameCo(x).length} további közlés: ${sameCo(x).slice(0,4).map(y=>`<a href="#${y.key}" data-goto="${y.key}">${fmt(y.date)}${y.site?" ("+esc(y.site.city)+")":""}</a>`).join(", ")}${sameCo(x).length>4?" ...":""}<div class="fine">Cégnév egyezése alapján; a hatóság közlésében szereplő cégek között ismétlődő jogsértés.</div></dd></div>`:"")+
+    ((x.co_web||[]).length?`<div><dt>A cég termékei</dt><dd>${x.co_web.map(w=>`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a> <span class="mute">(${esc(w.domain)})</span>`).join("<br>")}<div class="fine">Nyilvános webes találatok a cégről (termékek, márkák, értékesítés); automatikus keresés, a pontosságot nem garantáljuk.</div></dd></div>`:"")+
+    `<div><dt>Értelmezés</dt><dd>Az ellenőrzés időpontjának állapotát rögzíti; a hely azóta javíthatott.</dd></div>`;
+  const more=`${x.items?`<p><b>Érintett termékek:</b></p><div class="items">${esc(x.items)}</div>`:""}${desc?`<p>${esc(desc).replace(/\n/g,"<br>")}</p>`:""}`+
+    `${x.authority?`<p class="m">Megállapító hatóság: ${esc(x.authority)}</p>`:""}${(x.news_links||[]).map(l=>`<p><a href="${esc(l)}" target="_blank" rel="noopener">Kapcsolódó hír</a></p>`).join("")}`;
+  return {main,sub,sum,facts,more,vi}}
 function tile(x){
   const imgs=x.images||[],tags=mineTags(x),M=x.meta||{},brand=M["Márka"]||M["Márkák"]||"";
   return `<button type="button" class="tile s${x.sev}" id="${x.key}" data-open="${x.key}" aria-label="${esc(x.title)} – részletek"><span class="tb"></span>`+
@@ -427,9 +414,28 @@ function recallDetail(x){
    ${imgs.length?`<div class="pics">${imgs.map(u=>picBtn(u,x.title)).join("")}</div>`:""}
    <dl class="facts">${facts}</dl><div class="more">${det}</div>
    <div class="act"><button class="btn ghost" data-share="${x.key}">${ic("share")}Megosztás</button><a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${ic("ext")}A hivatalos közlés (NÉBIH)</a></div>`}
+function vtile(x){
+  const P=venueParts(x),tags=mineTags(x),img=venueImg(x),city=x.site?x.site.city:"",kind=P.vi.strong&&P.vi.ms[0].kind?P.vi.ms[0].kind:(DATA.sectors[x.sector]||"");
+  const ini=((P.main.match(/[A-Za-z0-9\u00C0-\u017F]/)||["?"])[0]).toUpperCase();
+  const dst=V.near&&x._d!=null?`<span>${x._d<1?Math.round(x._d*1000)+" m":x._d.toFixed(1).replace(".",",")+" km"}</span>`:"";
+  return `<button type="button" class="tile vt s${x.sev}" id="${x.key}" data-open="${x.key}" aria-label="${esc(P.main)} – részletek"><span class="tb"></span>`+
+   `<span class="ti${img?"":" mono"}">${img?`<img src="${esc(img.src)}" alt="${esc(P.main)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('mono');this.replaceWith('${ini}')">`:ini}</span>`+
+   `<span class="tt"><span class="tm"><span class="sev s${x.sev}">${ic(SEVI[x.sev])}${SEVN[x.sev]}</span><span>${fmt(x.date)}</span>${isNew(x)?'<span class="tag new">Új</span>':""}${dst}</span>`+
+   `<span class="ttl">${esc(P.main)}</span><span class="tsub">${esc([city,kind].filter(Boolean).join(" · "))}</span>`+
+   `<span class="tdesc">${esc(P.sum)}</span>`+
+   (tags.length?`<span class="tm"><span class="tag mine">${esc(tags[0])}</span></span>`:"")+`</span></button>`}
+function venueDetail(x){
+  const a=age(x.date),tags=mineTags(x),P=venueParts(x),img=venueImg(x);
+  return `<button class="x" data-close="1" aria-label="Bezárás">${ic("x")}</button>
+   <div class="meta"><span class="sev s${x.sev}">${ic(SEVI[x.sev])}${SEVN[x.sev]}</span><span>${ic("pin")} Hely</span><span>${fmt(x.date)} (${ageLabel(a)})</span>${isNew(x)?'<span class="tag new">Új</span>':""}${tags.map(t=>`<span class="tag mine">${esc(t)}</span>`).join("")}</div>
+   <h2>${esc(P.main)}</h2><p class="sub">${esc(P.sub)}</p>
+   ${img?`<div class="pics"><span class="pic"><img src="${esc(img.src)}" alt="${esc(P.main)}" referrerpolicy="no-referrer" onerror="this.closest('.pics').remove()"></span>${img.credit?`<span class="mute">Kép: ${esc(img.credit)}</span>`:""}</div>`:""}
+   <p class="sum">${esc(P.sum)}</p>
+   <dl class="facts">${P.facts}</dl><div class="more">${P.more}</div>
+   <div class="act"><button class="btn ghost" data-share="${x.key}">${ic("share")}Megosztás</button><a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${ic("ext")}A hivatalos közlés (NÉBIH)</a></div>`}
 function openDetail(k){
-  const x=byKey[k];if(!x||x.kind!=="r")return;
-  $("#ddBody").innerHTML=recallDetail(x);$("#dd").showModal();noteOpen(k);try{history.replaceState(null,"","#"+k)}catch(e){}}
+  const x=byKey[k];if(!x)return;
+  $("#ddBody").innerHTML=x.kind==="r"?recallDetail(x):venueDetail(x);$("#dd").showModal();noteOpen(k);try{history.replaceState(null,"","#"+k)}catch(e){}}
 function noteOpen(k){daily();if(!S.d.ids.includes(k)&&S.d.o<10){S.d.ids.push(k);S.d.o++;S.opened++;award(1,"részletek megnyitása")}}
 async function doShare(key){
   const x=byKey[key],url=location.href.split("#")[0]+"#"+x.key,title=x.kind==="r"?`Visszahívott termék: ${x.title}`:`NÉBIH jogsértés: ${shortName(x.name)}`;
@@ -444,18 +450,18 @@ function paintVerdict(list){
   if(!list.length)el.innerHTML=`<div class="verdict ok">${ic("ok")}<div><b>Nincs találat a(z) „${esc(q)}” kifejezésre</b><small>Ez kedvező, de nem garancia: a NÉBIH nem minden ellenőrzést közöl, a nyilvántartásunk ${fmt(oldest)} óta tartalmaz adatot. A hatóság a cégeket jogi személyként nevezi meg, ezért próbálkozzon a cégnévvel, a településsel vagy az utcával is.</small></div></div>`;
   else el.innerHTML=`<div class="verdict s${top}">${ic(SEVI[top])}<div><b>${list.length} találat a(z) „${esc(q)}” kifejezésre${red?`, ebből ${red} súlyos`:""}</b><small>A legfrissebb közlés ${fmt(list[0].date)} (${ageLabel(age(list[0].date))}). Az alábbi kártyák leírják, mit állapítottak meg, és mit érdemes tenni.</small></div></div>`}
 function paintFeed(){
-  const pin=V.pin&&byKey[V.pin]&&byKey[V.pin].kind==="v"?byKey[V.pin]:null,list=rows().filter(x=>!pin||x.key!==pin.key);paintVerdict(list);
-  const R=list.filter(x=>x.kind==="r"),Pl=list.filter(x=>x.kind==="v"),lr=Math.round(V.limit*.6),lv=Math.round(V.limit/2),rs=R.slice(0,lr),vs=Pl.slice(0,lv);
+  const list=rows();paintVerdict(list);
+  const R=list.filter(x=>x.kind==="r"),Pl=list.filter(x=>x.kind==="v"),lr=Math.round(V.limit*.6),rs=R.slice(0,lr),vs=Pl.slice(0,lr);
   $("#count").textContent=list.length?`${list.length} találat${V.near?`, ${V.radius} km-en belül`:""}`:"";
-  let h=pin?`<p class="count">Megosztott közlés <button class="btn ghost" id="unpin" style="padding:2px 10px">${ic("x")}Bezárás</button></p>${card(pin)}<p class="count" style="margin-top:16px">További találatok</p>`:"";
+  let h="";
   if(R.length)h+=`<div class="grp"><h3>Visszahívott termékek</h3><span>${R.length} tétel</span></div><div class="tiles">${rs.map(tile).join("")}</div>`+
     (R.length>rs.length?`<button class="btn moreBtn" id="moreR">További termékek megjelenítése (${R.length-rs.length} van hátra)</button>`:"");
-  if(Pl.length)h+=`<div class="grp"><h3>Ellenőrzött helyek</h3><span>${Pl.length} tétel</span></div>${vs.map(card).join("")}`+
+  if(Pl.length)h+=`<div class="grp"><h3>Ellenőrzött helyek</h3><span>${Pl.length} tétel</span></div><div class="tiles">${vs.map(vtile).join("")}</div>`+
     (Pl.length>vs.length?`<button class="btn moreBtn" id="moreV">További helyek megjelenítése (${Pl.length-vs.length} van hátra)</button>`:"");
   if(!R.length&&!Pl.length)h+=`<div class="empty">${V.near?`${V.radius} km-en belül nincs ismert közlés. Ez kedvező, de nem garancia; próbáljon nagyobb körzetet.`:V.mine?"Önre vonatkozó közlés jelenleg nincs.":"Nincs találat. Próbálkozzon rövidebb vagy másik kifejezéssel."}</div>`;
   $("#feed").innerHTML=h;
   ["moreR","moreV"].forEach(id=>{const m=document.getElementById(id);if(m)m.onclick=()=>{V.limit+=20;paintFeed()}});
-  const up=$("#unpin");if(up)up.onclick=()=>{V.pin=null;history.replaceState(null,"",location.pathname);paintFeed()}}
+}
 function paintFilters(){
   const W=[["all","Minden időszak"],["7","7 nap"],["30","30 nap"],["90","90 nap"]];
   let h=W.map(([k,n])=>`<button class="pill" data-w="${k}" aria-pressed="${V.when===k}">${n}</button>`).join("")+
@@ -575,27 +581,16 @@ $("#nearBtn").onclick=()=>{
     if(!S.near){S.near=1;award(10,"környék-ellenőrzés")}paintFilters();paintFeed();listTop()},()=>toast("A helymeghatározás nem sikerült; engedélyezze a böngészőben"),{timeout:10000,maximumAge:600000})};
 function gotoCard(k){
   const x=byKey[k];if(!x)return;V.q="";V.kind="all";V.when="all";V.sev=0;V.mine=false;V.haz="";V.sec="";V.near=null;V.limit=20;$("#q").value="";syncSeg();
-  if(x.kind==="r"){V.pin=null;paintFilters();paintFeed();openDetail(k);return}
-  V.pin=k;paintFilters();paintFeed();
-  const el=document.getElementById(k);if(el){el.scrollIntoView({block:"start",behavior:"instant"});el.classList.add("flash");toggleMore(el,true)}}
-function toggleMore(c,force){
-  const body=$(".cbody",c),hd=$(".hd",c),open=force!=null?force:body.hidden;body.hidden=!open;hd.setAttribute("aria-expanded",open);c.classList.toggle("open",open);
-  $(".chev em",hd).textContent=open?"Összecsukás":"Részletek";
-  if(open)noteOpen(c.id)}
+  V.pin=null;paintFilters();paintFeed();openDetail(k)}
 $("#lb").addEventListener("click",()=>$("#lb").close());
-$("#feed").addEventListener("click",async e=>{
-  const o=e.target.closest("[data-open]");if(o){openDetail(o.dataset.open);return}
-  const z=e.target.closest("[data-zoom]");if(z&&z.closest(".card.open")){$("#lbImg").src=z.dataset.zoom;$("#lb").showModal();return}
-  const g=e.target.closest("[data-goto]");if(g){e.preventDefault();gotoCard(g.dataset.goto);return}
-  const hd=e.target.closest(".hd");if(hd&&!e.target.closest("a")){toggleMore(hd.closest(".card"));return}
-  const sb=e.target.closest("[data-share]");if(sb)doShare(sb.dataset.share)});
+$("#feed").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)openDetail(o.dataset.open)});
 $("#dd").addEventListener("click",e=>{
   const t=e.target;
   if(t===$("#dd")||t.closest("[data-close]")){$("#dd").close();return}
   const z=t.closest("[data-zoom]");if(z){$("#lbImg").src=z.dataset.zoom;$("#lb").showModal();return}
+  const g=t.closest("[data-goto]");if(g){e.preventDefault();const k=g.dataset.goto;$("#dd").close();setTimeout(()=>gotoCard(k),80);return}
   const sb=t.closest("[data-share]");if(sb)doShare(sb.dataset.share)});
 $("#dd").addEventListener("close",()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
-$("#feed").addEventListener("keydown",e=>{const hd=e.target.closest&&e.target.closest(".hd");if(hd&&e.target===hd&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleMore(hd.closest(".card"))}});
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(byKey[k])gotoCard(k)});
 
 /* ---------- indulás ---------- */
