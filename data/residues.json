@@ -417,7 +417,7 @@
    "city": null,
    "id": "2024-11-26-0028",
    "url": "https://portal.nebih.gov.hu/kifogasolt-novenyvedoszer-maradek-jogsertesek",
-   "missing": false,
+   "missing": true,
    "first_seen": "2026-12-04T23:07:13"
   },
   "2024-11-13-0029": {
@@ -432,7 +432,7 @@
    "city": null,
    "id": "2024-11-13-0029",
    "url": "https://portal.nebih.gov.hu/kifogasolt-novenyvedoszer-maradek-jogsertesek",
-   "missing": false,
+   "missing": true,
    "first_seen": "2026-12-04T23:07:13"
   },
   "2024-11-13-0030": {
@@ -447,7 +447,7 @@
    "city": null,
    "id": "2024-11-13-0030",
    "url": "https://portal.nebih.gov.hu/kifogasolt-novenyvedoszer-maradek-jogsertesek",
-   "missing": false,
+   "missing": true,
    "first_seen": "2026-12-04T23:07:13"
   },
   "2024-11-02-0031": {
@@ -462,7 +462,7 @@
    "city": null,
    "id": "2024-11-02-0031",
    "url": "https://portal.nebih.gov.hu/kifogasolt-novenyvedoszer-maradek-jogsertesek",
-   "missing": false,
+   "missing": true,
    "first_seen": "2026-12-04T23:07:13"
   }
  },
@@ -539,6 +539,18 @@
    "total": 31,
    "new": [],
    "removed": [],
+   "first_run": false
+  },
+  {
+   "at": "2026-12-16T15:28:20",
+   "total": 27,
+   "new": [],
+   "removed": [
+    "2024-11-26-0028",
+    "2024-11-13-0029",
+    "2024-11-13-0030",
+    "2024-11-02-0031"
+   ],
    "first_run": false
   }
  ]
